@@ -163,5 +163,8 @@ public class ModItems {
                     TicketItem::new)
                     .register();
 
+    public static final ItemEntry<Item> LEAD_CANE =
+            LeadAge.REGISTRATE.item("lead_cane", Item::new).register();
+
     public static void register() {}
 }
