@@ -1,0 +1,13 @@
+{
+  "type": "leadage:stained_glass_assembly",
+  "glass_panes": [
+    { "tag": "forge:glass_panes" },
+    { "tag": "forge:glass_panes" }
+  ],
+  "same_glass_pane": true,
+  "lead_cane": { "item": "leadage:lead_cane" },
+  "result": {
+    "item": "leadage:stained_glass_basic",
+    "count": 1
+  }
+}

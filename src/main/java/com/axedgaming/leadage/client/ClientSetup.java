@@ -3,6 +3,7 @@ package com.axedgaming.leadage.client;
 import com.axedgaming.leadage.LeadAge;
 import com.axedgaming.leadage.client.render.LeadSoldierRenderer;
 import com.axedgaming.leadage.client.render.blockentity.RadioAnalyserRenderer;
+import com.axedgaming.leadage.client.render.blockentity.StainedGlassTableRenderer;
 import com.axedgaming.leadage.client.render.layer.MaskingLayer;
 import com.axedgaming.leadage.client.screen.DiffusionStationScreen;
 import com.axedgaming.leadage.common.ModBlockEntities;
@@ -90,6 +91,26 @@ public class ClientSetup {
                     ModBlocks.LEAD_ENCASED_LARGE_COGWHEEL.get(),
                     RenderType.cutoutMipped()
             );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.STAINED_GLASS_BASIC.get(),
+                    RenderType.translucent()
+            );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.STAINED_GLASS_DIAMOND.get(),
+                    RenderType.translucent()
+            );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.STAINED_GLASS_CROSS.get(),
+                    RenderType.translucent()
+            );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.STAINED_GLASS_ROSETTE.get(),
+                    RenderType.translucent()
+            );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.STAINED_GLASS_CATHEDRAL.get(),
+                    RenderType.translucent()
+            );
             MenuScreens.register(ModMenus.DIFFUSION_STATION.get(), DiffusionStationScreen::new);
         });
     }
@@ -101,5 +122,7 @@ public class ClientSetup {
                 RadioAnalyserRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DIFFUSION_STATION_BE.get(),
                 ShaftRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.STAINED_GLASS_TABLE_BE.get(),
+                StainedGlassTableRenderer::new);
     }
 }

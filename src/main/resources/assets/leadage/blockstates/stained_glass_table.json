@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "leadage:block/stained_glass_table" },
+    "facing=east": { "model": "leadage:block/stained_glass_table", "y": 90 },
+    "facing=south": { "model": "leadage:block/stained_glass_table", "y": 180 },
+    "facing=west": { "model": "leadage:block/stained_glass_table", "y": 270 }
+  }
+}

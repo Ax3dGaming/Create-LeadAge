@@ -11,8 +11,10 @@ import com.axedgaming.leadage.common.network.SaturnismSyncPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
@@ -23,6 +25,17 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = LeadAge.MOD_ID)
 public class SaturnismHandler {
+
+    public static boolean isWearingLeatherTunic(Player player) {
+        return player.getItemBySlot(EquipmentSlot.CHEST).is(Items.LEATHER_CHESTPLATE);
+    }
+
+    public static void onStainedGlassTableCraft(ServerPlayer player) {
+        int gain = isWearingLeatherTunic(player)
+                ? Config.SATURNISM_STAINED_GLASS_TABLE_WITH_TUNIC.get()
+                : Config.SATURNISM_STAINED_GLASS_TABLE.get();
+        addSaturnism(player, gain);
+    }
 
     private static boolean hasLead(Player player) {
         for (ItemStack stack : player.getInventory().items) {
@@ -169,7 +182,10 @@ public class SaturnismHandler {
         }
 
         if (usedLead) {
-            addSaturnism(player, Config.SATURNISM_CRAFT.get());
+            int gain = isWearingLeatherTunic(player)
+                    ? Config.SATURNISM_CRAFT_WITH_TUNIC.get()
+                    : Config.SATURNISM_CRAFT.get();
+            addSaturnism(player, gain);
         }
     }
 
@@ -183,7 +199,10 @@ public class SaturnismHandler {
         } catch (Throwable ignored) {}
 
         if (input != null && !input.isEmpty() && input.is(ModTags.Items.LEAD)) {
-            addSaturnism(player, Config.SATURNISM_CRAFT.get());
+            int gain = isWearingLeatherTunic(player)
+                    ? Config.SATURNISM_CRAFT_WITH_TUNIC.get()
+                    : Config.SATURNISM_CRAFT.get();
+            addSaturnism(player, gain);
         }
     }
 

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "leadage:block/planks_big_oak",
+    "down": "leadage:block/planks_big_oak",
+    "north": "leadage:block/lead_casing",
+    "south": "leadage:block/lead_casing",
+    "east": "leadage:block/lead_casing",
+    "west": "leadage:block/lead_casing",
+    "particle": "leadage:block/planks_big_oak"
+  }
+}

@@ -1,6 +1,7 @@
 package com.axedgaming.leadage;
 
 import com.axedgaming.leadage.common.*;
+import com.axedgaming.leadage.common.handlers.StainedGlassTableArmPointType;
 import com.axedgaming.leadage.common.handlers.radio.diffusion.DiffusionVariableRegistry;
 import com.axedgaming.leadage.common.network.NetworkHandler;
 import com.simibubi.create.AllBlocks;
@@ -58,10 +59,14 @@ public class LeadAge {
 
         ModCreativeTab.register(modBus);
 
+        modBus.addListener(this::commonSetup);
+
         context.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
     }
 
-    private void CommonSetup(FMLCommonSetupEvent event) {}
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(StainedGlassTableArmPointType::register);
+    }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {}

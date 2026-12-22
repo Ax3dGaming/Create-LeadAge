@@ -1,0 +1,13 @@
+{
+  "type": "leadage:stained_glass_assembly",
+  "glass_panes": [
+    { "item": "minecraft:blue_stained_glass_pane" },
+    { "item": "minecraft:purple_stained_glass_pane" }
+  ],
+  "lead_cane": { "item": "leadage:lead_cane" },
+  "pattern_id": "cathedral",
+  "result": {
+    "item": "leadage:stained_glass_cathedral",
+    "count": 1
+  }
+}

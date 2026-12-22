@@ -1,0 +1,13 @@
+{
+  "type": "leadage:stained_glass_assembly",
+  "glass_panes": [
+    { "item": "minecraft:red_stained_glass_pane" },
+    { "item": "minecraft:yellow_stained_glass_pane" }
+  ],
+  "lead_cane": { "item": "leadage:lead_cane" },
+  "pattern_id": "rosette",
+  "result": {
+    "item": "leadage:stained_glass_rosette",
+    "count": 1
+  }
+}

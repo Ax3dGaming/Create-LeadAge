@@ -61,6 +61,14 @@ public final class NetworkHandler {
                 SetDiffusionStationPacket::decode,
                 SetDiffusionStationPacket::handle
         );
+
+        CHANNEL.registerMessage(
+                index++,
+                SetStainedGlassPatternPacket.class,
+                SetStainedGlassPatternPacket::encode,
+                SetStainedGlassPatternPacket::decode,
+                SetStainedGlassPatternPacket::handle
+        );
     }
 
     public static void sendToTracking(Player player, Object msg) {

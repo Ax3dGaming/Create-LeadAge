@@ -4,6 +4,7 @@ import com.axedgaming.leadage.LeadAge;
 import com.axedgaming.leadage.common.blocks.entity.DiffusionStationBlockEntity;
 import com.axedgaming.leadage.common.blocks.entity.RadioAnalyserBlockEntity;
 import com.axedgaming.leadage.common.blocks.entity.RadioBlockEntity;
+import com.axedgaming.leadage.common.blocks.entity.StainedGlassTableBlockEntity;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
@@ -30,6 +31,9 @@ public class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<DiffusionStationBlockEntity>> DIFFUSION_STATION_BE = BLOCK_ENTITIES.register("diffusion_station",
             () -> BlockEntityType.Builder.of((pos, state) -> new DiffusionStationBlockEntity(ModBlockEntities.DIFFUSION_STATION_BE.get(), pos, state),
                     ModBlocks.DIFFUSION_STATION.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<StainedGlassTableBlockEntity>> STAINED_GLASS_TABLE_BE = BLOCK_ENTITIES.register("stained_glass_table",
+            () -> BlockEntityType.Builder.of(StainedGlassTableBlockEntity::new, ModBlocks.STAINED_GLASS_TABLE.get()).build(null));
 
     public static final BlockEntityEntry<FluidPipeBlockEntity> LEAD_ENCASED_FLUID_PIPE =
             LeadAge.REGISTRATE

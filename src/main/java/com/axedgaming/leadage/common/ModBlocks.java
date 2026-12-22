@@ -5,6 +5,7 @@ import com.axedgaming.leadage.common.blocks.LaEncasedCogwheelBlock;
 import com.axedgaming.leadage.common.blocks.LaEncasedPipeBlock;
 import com.axedgaming.leadage.common.blocks.LaEncasedShaftBlock;
 import com.axedgaming.leadage.common.blocks.LeadSoldierHeadBlock;
+import com.axedgaming.leadage.common.blocks.StainedGlassTableBlock;
 import com.axedgaming.leadage.common.blocks.radio.DiffusionStationBlock;
 import com.axedgaming.leadage.common.blocks.radio.RadioAnalyserBlock;
 import com.axedgaming.leadage.common.blocks.radio.RadioBlock;
@@ -16,6 +17,7 @@ import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogCTBehaviour;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
+import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
 import com.simibubi.create.foundation.data.BuilderTransformers;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
@@ -167,6 +169,43 @@ public class ModBlocks {
     public static final BlockEntry<DiffusionStationBlock> DIFFUSION_STATION =
             REGISTRATE.block("diffusion_station", DiffusionStationBlock::new)
                     .initialProperties(() -> Blocks.IRON_BLOCK)
+                    .register();
+
+    public static final BlockEntry<StainedGlassTableBlock> STAINED_GLASS_TABLE =
+            REGISTRATE.block("stained_glass_table", StainedGlassTableBlock::new)
+                    .initialProperties(() -> Blocks.OAK_PLANKS)
+                    .properties(p -> p.strength(2.5F).noOcclusion())
+                    .register();
+
+    public static final BlockEntry<GlassBlock> STAINED_GLASS_BASIC =
+            REGISTRATE.block("stained_glass_basic", GlassBlock::new)
+                    .initialProperties(() -> Blocks.GLASS)
+                    .properties(p -> p.noOcclusion())
+                    .register();
+
+    public static final BlockEntry<GlassBlock> STAINED_GLASS_DIAMOND =
+            REGISTRATE.block("stained_glass_diamond", GlassBlock::new)
+                    .initialProperties(() -> Blocks.GLASS)
+                    .properties(p -> p.noOcclusion())
+                    .register();
+
+    public static final BlockEntry<GlassBlock> STAINED_GLASS_CROSS =
+            REGISTRATE.block("stained_glass_cross", GlassBlock::new)
+                    .initialProperties(() -> Blocks.GLASS)
+                    .properties(p -> p.noOcclusion())
+                    .register();
+
+    public static final BlockEntry<GlassBlock> STAINED_GLASS_ROSETTE =
+            REGISTRATE.block("stained_glass_rosette", GlassBlock::new)
+                    .initialProperties(() -> Blocks.GLASS)
+                    .properties(p -> p.noOcclusion())
+                    .register();
+
+    public static final BlockEntry<GlassBlock> STAINED_GLASS_CATHEDRAL =
+            REGISTRATE.block("stained_glass_cathedral", GlassBlock::new)
+                    .initialProperties(() -> Blocks.GLASS)
+                    .properties(p -> p.noOcclusion())
+                    .onRegister(CreateRegistrate.connectedTextures(() -> new SimpleCTBehaviour(ModSpriteShifts.STAINED_GLASS_CATHEDRAL)))
                     .register();
 
     public static void register() {}

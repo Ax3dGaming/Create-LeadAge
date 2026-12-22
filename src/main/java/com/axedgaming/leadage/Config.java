@@ -30,6 +30,12 @@ public class Config {
 
     public static ForgeConfigSpec.IntValue SATURNISM_CRAFT;
 
+    public static ForgeConfigSpec.IntValue SATURNISM_CRAFT_WITH_TUNIC;
+
+    public static ForgeConfigSpec.IntValue SATURNISM_STAINED_GLASS_TABLE;
+
+    public static ForgeConfigSpec.IntValue SATURNISM_STAINED_GLASS_TABLE_WITH_TUNIC;
+
     public static ForgeConfigSpec.IntValue SATURNISM_SLEEP;
 
     public static ForgeConfigSpec.IntValue SATURNISM_SLEEP_WITH_LEAD;
@@ -106,6 +112,18 @@ public class Config {
         SATURNISM_CRAFT = builder
                 .comment("The gain in lead value when you craft or cook something relative to lead")
                 .defineInRange("saturnismCraft", 2, 1, 10);
+
+        SATURNISM_CRAFT_WITH_TUNIC = builder
+                .comment("The gain in lead value when you craft or cook something relative to lead while wearing a Leather Tunic")
+                .defineInRange("saturnismCraftWithTunic", 1, 0, 10);
+
+        SATURNISM_STAINED_GLASS_TABLE = builder
+                .comment("The gain in lead value when you craft on a Stained Glass Table")
+                .defineInRange("saturnismStainedGlassTable", 5, 0, 20);
+
+        SATURNISM_STAINED_GLASS_TABLE_WITH_TUNIC = builder
+                .comment("The gain in lead value when you craft on a Stained Glass Table while wearing a Leather Tunic")
+                .defineInRange("saturnismStainedGlassTableWithTunic", 2, 0, 20);
 
         SATURNISM_PASSIVE = builder
                 .comment("The gain in passive lead value when you have something relative to lead on you")

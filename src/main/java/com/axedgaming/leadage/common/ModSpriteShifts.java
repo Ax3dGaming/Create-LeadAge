@@ -11,6 +11,7 @@ import static com.simibubi.create.foundation.block.connected.AllCTTypes.*;
 public class ModSpriteShifts {
 
     public static final CTSpriteShiftEntry LEAD_CASING = ct(OMNIDIRECTIONAL, "lead_casing");
+    public static final CTSpriteShiftEntry STAINED_GLASS_CATHEDRAL = ct(OMNIDIRECTIONAL, "stained_glass_cathedral");
 
     private static CTSpriteShiftEntry ct(AllCTTypes type, String name) {
         return CTSpriteShifter.getCT(type,

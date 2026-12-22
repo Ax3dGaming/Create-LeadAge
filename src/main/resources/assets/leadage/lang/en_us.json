@@ -20,6 +20,7 @@
   "item.leadage.incomplete_lead_soldier_head": "Incomplete Lead Soldier Head",
   "item.leadage.ticket": "Ticket",
   "item.leadage.portable_radio": "Portable Radio",
+  "item.leadage.stained_glass_pattern": "Stained Glass Pattern",
 
   "block.leadage.lead_glance": "Lead Glance",
   "block.leadage.lead_block": "Block Of Lead",
@@ -41,6 +42,12 @@
   "block.leadage.radio": "Radio",
   "block.leadage.radio_analyser": "Radio Analyser",
   "block.leadage.diffusion_station": "Diffusion Station",
+  "block.leadage.stained_glass_table": "Stained Glass Table",
+  "block.leadage.stained_glass_basic": "Basic Stained Glass",
+  "block.leadage.stained_glass_diamond": "Diamond Stained Glass",
+  "block.leadage.stained_glass_cross": "Cross Stained Glass",
+  "block.leadage.stained_glass_rosette": "Rosette Stained Glass",
+  "block.leadage.stained_glass_cathedral": "Cathedral Stained Glass",
 
   "entity.leadage.lead_soldier": "Lead Soldier",
 
@@ -101,5 +108,21 @@
 
   "diffusion.leadage.provider.clock": "Clock",
   "diffusion.leadage.provider.compass": "Compass",
-  "diffusion.leadage.provider.weather": "Weather Sensor"
+  "diffusion.leadage.provider.weather": "Weather Sensor",
+
+  "tooltip.leadage.stained_glass_pattern.empty": "Empty (Right-click to select)",
+
+  "ui.leadage.pattern.title": "Stained Glass Pattern",
+  "ui.leadage.pattern.none": "No Pattern",
+  "ui.leadage.pattern.category.basic": "Basic",
+  "ui.leadage.pattern.category.unique": "Unique",
+  "ui.leadage.pattern.category.connected": "Connected",
+
+  "pattern.leadage.diamond": "Diamond",
+  "pattern.leadage.cross": "Cross",
+  "pattern.leadage.rosette": "Rosette",
+  "pattern.leadage.cathedral": "Cathedral",
+
+  "jei.leadage.stained_glass_assembly": "Stained Glass Assembly",
+  "jei.leadage.pattern": "Pattern"
 }

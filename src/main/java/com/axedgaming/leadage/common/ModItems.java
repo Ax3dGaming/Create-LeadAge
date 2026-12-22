@@ -5,6 +5,7 @@ import com.axedgaming.leadage.common.items.*;
 import com.axedgaming.leadage.common.items.radio.PortableRadioItem;
 import com.axedgaming.leadage.common.items.radio.RadioItem;
 import com.axedgaming.leadage.common.materials.LeadTier;
+import com.axedgaming.leadage.common.utils.StainedGlassPattern;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
@@ -161,6 +162,41 @@ public class ModItems {
     public static final ItemEntry<TicketItem> TICKET =
             LeadAge.REGISTRATE.item("ticket",
                     TicketItem::new)
+                    .register();
+
+    public static final ItemEntry<StainedGlassPatternItem> STAINED_GLASS_PATTERN =
+            LeadAge.REGISTRATE.item("stained_glass_pattern",
+                            p -> new StainedGlassPatternItem(p.stacksTo(1)))
+                    .register();
+
+    public static final ItemEntry<BlockItem> STAINED_GLASS_TABLE =
+            LeadAge.REGISTRATE.item("stained_glass_table",
+                            p -> new BlockItem(ModBlocks.STAINED_GLASS_TABLE.get(), p))
+                    .register();
+
+    public static final ItemEntry<BlockItem> STAINED_GLASS_BASIC =
+            LeadAge.REGISTRATE.item("stained_glass_basic",
+                            p -> new BlockItem(ModBlocks.STAINED_GLASS_BASIC.get(), p))
+                    .register();
+
+    public static final ItemEntry<BlockItem> STAINED_GLASS_DIAMOND =
+            LeadAge.REGISTRATE.item("stained_glass_diamond",
+                            p -> new BlockItem(ModBlocks.STAINED_GLASS_DIAMOND.get(), p))
+                    .register();
+
+    public static final ItemEntry<BlockItem> STAINED_GLASS_CROSS =
+            LeadAge.REGISTRATE.item("stained_glass_cross",
+                            p -> new BlockItem(ModBlocks.STAINED_GLASS_CROSS.get(), p))
+                    .register();
+
+    public static final ItemEntry<BlockItem> STAINED_GLASS_ROSETTE =
+            LeadAge.REGISTRATE.item("stained_glass_rosette",
+                            p -> new BlockItem(ModBlocks.STAINED_GLASS_ROSETTE.get(), p))
+                    .register();
+
+    public static final ItemEntry<BlockItem> STAINED_GLASS_CATHEDRAL =
+            LeadAge.REGISTRATE.item("stained_glass_cathedral",
+                            p -> new BlockItem(ModBlocks.STAINED_GLASS_CATHEDRAL.get(), p))
                     .register();
 
     public static final ItemEntry<Item> LEAD_CANE =

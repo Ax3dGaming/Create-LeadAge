@@ -37,6 +37,13 @@ public class ModCreativeTab {
                                 output.accept(ModItems.RADIO_ANALYSER);
                                 output.accept(ModItems.DIFFUSION_STATION);
                                 output.accept(ModItems.TICKET);
+                                output.accept(ModItems.STAINED_GLASS_PATTERN);
+                                output.accept(ModItems.STAINED_GLASS_TABLE);
+                                output.accept(ModItems.STAINED_GLASS_BASIC);
+                                output.accept(ModItems.STAINED_GLASS_DIAMOND);
+                                output.accept(ModItems.STAINED_GLASS_CROSS);
+                                output.accept(ModItems.STAINED_GLASS_ROSETTE);
+                                output.accept(ModItems.STAINED_GLASS_CATHEDRAL);
                                 output.accept(ModItems.LEAD_CANE);
 
                                 /* Tools & Armor */
