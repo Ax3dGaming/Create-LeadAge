@@ -48,23 +48,27 @@ public final class NetworkHandler {
 
         CHANNEL.registerMessage(
                 index++,
-                SetHeldRadioFrequencyPacket.class,
-                SetHeldRadioFrequencyPacket::encode,
-                SetHeldRadioFrequencyPacket::decode,
-                SetHeldRadioFrequencyPacket::handle
-        );
-
-        CHANNEL.registerMessage(
-                index++,
                 SetTicketMessagePacket.class,
                 SetTicketMessagePacket::encode,
                 SetTicketMessagePacket::decode,
                 SetTicketMessagePacket::handle
         );
+
+        CHANNEL.registerMessage(
+                index++,
+                SetDiffusionStationPacket.class,
+                SetDiffusionStationPacket::encode,
+                SetDiffusionStationPacket::decode,
+                SetDiffusionStationPacket::handle
+        );
     }
 
     public static void sendToTracking(Player player, Object msg) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> player), msg);
+    }
+
+    public static void sendToTrackingAndSelf(Player player, Object msg) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), msg);
     }
 
     public static void sendToPlayer(Player player, Object msg) {

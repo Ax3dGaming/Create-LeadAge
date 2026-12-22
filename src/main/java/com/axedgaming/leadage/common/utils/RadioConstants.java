@@ -15,12 +15,17 @@ public class RadioConstants {
     public static final int FAST_STEP = 50;   // 5.0 MHz
 
 
-    public static final int RADIO_BLOCK_RANGE = Config.RADIO_RANGE.get();
+    public static int getRadioBlockRange() {
+        return Config.RADIO_RANGE.get();
+    }
+
     public static final int ANALYSER_PULSE_TICKS = 20;
 
     public static final String NBT_FREQUENCY = "Frequency";
     public static final String NBT_TARGET_TEXT = "TargetText";
     public static final String NBT_PULSE_TICKS = "PulseTicks";
+    public static final String NBT_ALL_FORMATTING = "AllFormatting";
+    public static final String NBT_ALL_CONTENT = "AllContent";
 
     private RadioConstants() {}
 

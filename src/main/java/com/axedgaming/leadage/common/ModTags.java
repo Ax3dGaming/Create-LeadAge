@@ -16,5 +16,14 @@ public class ModTags {
 
         public static final TagKey<Item> LEAD_TOOLS =
                 TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(LeadAge.MOD_ID, "lead_tools"));
+
+        public static final TagKey<Item> DIFFUSION_CLOCK =
+                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(LeadAge.MOD_ID, "diffusion/clock"));
+
+        public static final TagKey<Item> DIFFUSION_COMPASS =
+                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(LeadAge.MOD_ID, "diffusion/compass"));
+
+        public static final TagKey<Item> DIFFUSION_WEATHER =
+                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(LeadAge.MOD_ID, "diffusion/weather"));
     }
 }

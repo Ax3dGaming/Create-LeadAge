@@ -2,6 +2,7 @@ package com.axedgaming.leadage.common.blocks.radio;
 
 import com.axedgaming.leadage.client.RadioClientHooks;
 import com.axedgaming.leadage.common.blocks.entity.RadioBlockEntity;
+import com.axedgaming.leadage.common.utils.RadioChannelHelper;
 import com.axedgaming.leadage.common.utils.RadioConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +25,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 import java.awt.*;
@@ -55,6 +58,7 @@ public class RadioBlock extends BaseEntityBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState()
+                .setValue(FREQUENCY, RadioChannelHelper.getFrequency(context.getItemInHand()))
                 .setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
@@ -77,7 +81,8 @@ public class RadioBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide && level.getBlockEntity(pos) instanceof RadioBlockEntity be) {
-            RadioClientHooks.openBlockFrequencyScreen(pos, be.getFrequency());
+            int freq = be.getFrequency();
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openBlockFrequencyScreen(pos, freq));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

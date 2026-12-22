@@ -11,6 +11,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -33,8 +35,9 @@ public class PortableRadioItem extends Item implements IRadioFrequencyItem {
             player.displayClientMessage(Component.translatable("utils.leadage.portable_radio.set", RadioChannelHelper.formatFrequency(next)), true);
         }
 
-        if (level.isClientSide) {
-            RadioClientHooks.openItemFrequencyScreen(RadioChannelHelper.getFrequency(stack));
+        if (level.isClientSide && !player.isShiftKeyDown()) {
+            int freq = RadioChannelHelper.getFrequency(stack);
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openItemFrequencyScreen(hand, freq));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

@@ -153,6 +153,11 @@ public class ModItems {
                     p -> new BlockItem(ModBlocks.RADIO_ANALYSER.get(), p.stacksTo(1)))
                     .register();
 
+    public static final ItemEntry<BlockItem> DIFFUSION_STATION =
+            LeadAge.REGISTRATE.item("diffusion_station",
+                    p -> new BlockItem(ModBlocks.DIFFUSION_STATION.get(), p.stacksTo(1)))
+                    .register();
+
     public static final ItemEntry<TicketItem> TICKET =
             LeadAge.REGISTRATE.item("ticket",
                     TicketItem::new)
