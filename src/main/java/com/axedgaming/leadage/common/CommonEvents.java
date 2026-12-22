@@ -36,4 +36,32 @@ public class CommonEvents {
             });
         }
     }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        syncMaskingToSelf(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        syncMaskingToSelf(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        syncMaskingToSelf(event.getEntity());
+    }
+
+    private static void syncMaskingToSelf(Player player) {
+        if (player.level().isClientSide()) return;
+
+        boolean masked = player.hasEffect(ModEffects.MASKING.get());
+        player.getCapability(ModCapabilities.MASKING).ifPresent(data -> {
+            data.setMasked(masked);
+            NetworkHandler.sendToTrackingAndSelf(
+                    player,
+                    new MaskingSyncPacket(player.getId(), masked)
+            );
+        });
+    }
 }

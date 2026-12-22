@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "leadage:block/diffusion_station"
+    },
+    "facing=east": {
+      "model": "leadage:block/diffusion_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "leadage:block/diffusion_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "leadage:block/diffusion_station",
+      "y": 270
+    }
+  }
+}

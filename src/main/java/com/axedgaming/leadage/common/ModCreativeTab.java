@@ -35,6 +35,7 @@ public class ModCreativeTab {
                                 output.accept(ModItems.RADIO);
                                 output.accept(ModItems.PORTABLE_RADIO);
                                 output.accept(ModItems.RADIO_ANALYSER);
+                                output.accept(ModItems.DIFFUSION_STATION);
                                 output.accept(ModItems.TICKET);
 
                                 /* Tools & Armor */

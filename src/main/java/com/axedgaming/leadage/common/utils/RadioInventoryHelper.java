@@ -29,6 +29,11 @@ public class RadioInventoryHelper {
     }
 
     public static boolean hasReceivingRadioOnFrequency(Player player, int frequency) {
+        ItemStack offhand = player.getOffhandItem();
+        if (isReceivingRadio(offhand) && getFrequency(offhand) == frequency) {
+            return true;
+        }
+
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (isReceivingRadio(stack) && getFrequency(stack) == frequency) {

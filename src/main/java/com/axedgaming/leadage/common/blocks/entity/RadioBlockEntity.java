@@ -58,6 +58,15 @@ public class RadioBlockEntity extends BlockEntity {
     }
 
     @Override
+    public void onChunkUnloaded() {
+        if (this.level != null && !this.level.isClientSide && this.level instanceof ServerLevel serverLevel) {
+            RadioWorldRegistry.removeRadio(serverLevel, this);
+        }
+
+        super.onChunkUnloaded();
+    }
+
+    @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         this.frequency = RadioConstants.clampFrequency(tag.getInt(RadioConstants.NBT_FREQUENCY));

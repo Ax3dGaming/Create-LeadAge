@@ -1,6 +1,7 @@
 package com.axedgaming.leadage;
 
 import com.axedgaming.leadage.common.*;
+import com.axedgaming.leadage.common.handlers.radio.diffusion.DiffusionVariableRegistry;
 import com.axedgaming.leadage.common.network.NetworkHandler;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
@@ -43,10 +44,15 @@ public class LeadAge {
         ModRecipes.TYPES.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModMenus.MENUS.register(modBus);
 
         ModGameRules.register();
         ModBlocks.register();
+        ModBlockEntities.register();
         ModItems.register();
+        ModMenus.register();
+
+        DiffusionVariableRegistry.registerDefaults();
 
         NetworkHandler.register();
 

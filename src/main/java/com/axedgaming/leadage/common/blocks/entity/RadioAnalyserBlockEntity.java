@@ -22,9 +22,13 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Locale;
+
 public class RadioAnalyserBlockEntity extends BlockEntity {
     private int frequency = RadioConstants.DEFAULT_FREQUENCY;
     private int pulseTicks = 0;
+    private boolean allFormatting = true;
+    private boolean allContent = true;
 
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
@@ -110,6 +114,25 @@ public class RadioAnalyserBlockEntity extends BlockEntity {
         }
 
         return current;
+    }
+
+    public boolean isAllFormatting() {
+        return allFormatting;
+    }
+
+    public boolean isAllContent() {
+        return allContent;
+    }
+
+    public void setMatchingOptions(boolean allFormatting, boolean allContent) {
+        this.allFormatting = allFormatting;
+        this.allContent = allContent;
+        setChanged();
+
+        if (level != null && !level.isClientSide) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(worldPosition, state, state, 3);
+        }
     }
 
     public int getFrequency() {
@@ -209,6 +232,15 @@ public class RadioAnalyserBlockEntity extends BlockEntity {
     }
 
     @Override
+    public void onChunkUnloaded() {
+        if (this.level != null && !this.level.isClientSide && this.level instanceof ServerLevel serverLevel) {
+            RadioWorldRegistry.removeAnalyser(serverLevel, this);
+        }
+
+        super.onChunkUnloaded();
+    }
+
+    @Override
     public void invalidateCaps() {
         super.invalidateCaps();
         itemHandler.invalidate();
@@ -233,6 +265,8 @@ public class RadioAnalyserBlockEntity extends BlockEntity {
         super.load(tag);
         this.frequency = RadioConstants.clampFrequency(tag.getInt(RadioConstants.NBT_FREQUENCY));
         this.pulseTicks = tag.getInt(RadioConstants.NBT_PULSE_TICKS);
+        this.allFormatting = !tag.contains(RadioConstants.NBT_ALL_FORMATTING) || tag.getBoolean(RadioConstants.NBT_ALL_FORMATTING);
+        this.allContent = !tag.contains(RadioConstants.NBT_ALL_CONTENT) || tag.getBoolean(RadioConstants.NBT_ALL_CONTENT);
 
         if (tag.contains("Inventory")) {
             inventory.deserializeNBT(tag.getCompound("Inventory"));
@@ -244,6 +278,8 @@ public class RadioAnalyserBlockEntity extends BlockEntity {
         super.saveAdditional(tag);
         tag.putInt(RadioConstants.NBT_FREQUENCY, frequency);
         tag.putInt(RadioConstants.NBT_PULSE_TICKS, pulseTicks);
+        tag.putBoolean(RadioConstants.NBT_ALL_FORMATTING, allFormatting);
+        tag.putBoolean(RadioConstants.NBT_ALL_CONTENT, allContent);
         tag.put("Inventory", inventory.serializeNBT());
     }
 
@@ -252,6 +288,8 @@ public class RadioAnalyserBlockEntity extends BlockEntity {
         CompoundTag tag = super.getUpdateTag();
         tag.putInt(RadioConstants.NBT_FREQUENCY, frequency);
         tag.putInt(RadioConstants.NBT_PULSE_TICKS, pulseTicks);
+        tag.putBoolean(RadioConstants.NBT_ALL_FORMATTING, allFormatting);
+        tag.putBoolean(RadioConstants.NBT_ALL_CONTENT, allContent);
         tag.put("Inventory", inventory.serializeNBT());
         return tag;
     }
@@ -272,11 +310,23 @@ public class RadioAnalyserBlockEntity extends BlockEntity {
     }
 
     public boolean matchesTicketMessage(String incomingMessage) {
-        String expected = RadioTextHelper.normalizeForComparison(getTicketMessage());
-        String received = RadioTextHelper.normalizeForComparison(incomingMessage);
-
-        if (expected.isEmpty()) {
+        String expected = getTicketMessage();
+        if (expected == null || expected.trim().isEmpty()) {
             return false;
+        }
+
+        String received = incomingMessage == null ? "" : incomingMessage;
+
+        expected = expected.trim();
+        received = received.trim();
+
+        if (allFormatting) {
+            expected = expected.toLowerCase(Locale.ROOT);
+            received = received.toLowerCase(Locale.ROOT);
+        }
+
+        if (allContent) {
+            return received.contains(expected);
         }
 
         return expected.equals(received);

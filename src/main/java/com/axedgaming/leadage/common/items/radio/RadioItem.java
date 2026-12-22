@@ -18,7 +18,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -26,6 +29,15 @@ import java.util.List;
 public class RadioItem extends BlockItem implements IRadioFrequencyItem {
     public RadioItem(Block block, Properties properties) {
         super(block, properties);
+    }
+
+    @Override
+    protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, @Nullable Player player, ItemStack stack, BlockState state) {
+        boolean result = super.updateCustomBlockEntityTag(pos, level, player, stack, state);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RadioBlockEntity radioBe) {
+            radioBe.setFrequency(getFrequency(stack));
+        }
+        return result;
     }
 
     @Override
@@ -51,8 +63,9 @@ public class RadioItem extends BlockItem implements IRadioFrequencyItem {
             player.displayClientMessage(Component.translatable("utils.leadage.radio.set", RadioChannelHelper.formatFrequency(next)), true);
         }
 
-        if (level.isClientSide && !isLookingAtBlock(player, 10)) {
-            RadioClientHooks.openItemFrequencyScreen(RadioChannelHelper.getFrequency(stack));
+        if (level.isClientSide && !player.isShiftKeyDown() && !isLookingAtBlock(player, 10)) {
+            int freq = RadioChannelHelper.getFrequency(stack);
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openItemFrequencyScreen(hand, freq));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

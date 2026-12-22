@@ -1,11 +1,17 @@
 package com.axedgaming.leadage.common.handlers.radio;
 
+import com.axedgaming.leadage.LeadAge;
 import com.axedgaming.leadage.common.blocks.entity.RadioAnalyserBlockEntity;
 import com.axedgaming.leadage.common.blocks.entity.RadioBlockEntity;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.*;
 
+@Mod.EventBusSubscriber(modid = LeadAge.MOD_ID)
 public class RadioWorldRegistry {
 
     private static final Map<ServerLevel, Set<RadioBlockEntity>> RADIOS = new HashMap<>();
@@ -35,5 +41,19 @@ public class RadioWorldRegistry {
 
     public static Set<RadioAnalyserBlockEntity> getAnalysers(ServerLevel level) {
         return ANALYSERS.getOrDefault(level, Collections.emptySet());
+    }
+
+    @SubscribeEvent
+    public static void onLevelUnload(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel serverLevel) {
+            RADIOS.remove(serverLevel);
+            ANALYSERS.remove(serverLevel);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        RADIOS.clear();
+        ANALYSERS.clear();
     }
 }

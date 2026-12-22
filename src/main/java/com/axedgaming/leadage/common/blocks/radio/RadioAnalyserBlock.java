@@ -28,6 +28,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 public class RadioAnalyserBlock extends BaseEntityBlock {
@@ -139,7 +141,11 @@ public class RadioAnalyserBlock extends BaseEntityBlock {
             } else {
                 // Else => open frequency screen
                 if (heldItem.isEmpty()) {
-                    RadioClientHooks.openBlockFrequencyScreen(pos, analyserBe.getFrequency());
+                    int freq = analyserBe.getFrequency();
+                    boolean allFormatting = analyserBe.isAllFormatting();
+                    boolean allContent = analyserBe.isAllContent();
+                    DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                            RadioClientHooks.openAnalyserFrequencyScreen(pos, freq, allFormatting, allContent));
                     return InteractionResult.SUCCESS;
                 }
             }

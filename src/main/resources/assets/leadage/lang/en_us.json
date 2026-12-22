@@ -32,8 +32,14 @@
   "block.leadage.tiled_lead_glass": "Tiled Lead Glass",
   "block.leadage.lead_soldier_head": "Lead Soldier Head",
   "block.leadage.lead_bars": "Lead Bars",
+  "block.leadage.lead_casing": "Lead Casing",
+  "block.leadage.lead_encased_fluid_pipe": "Lead Encased Fluid Pipe",
+  "block.leadage.lead_encased_shaft": "Lead Encased Shaft",
+  "block.leadage.lead_encased_cogwheel": "Lead Encased Cogwheel",
+  "block.leadage.lead_encased_large_cogwheel": "Lead Encased Large Cogwheel",
   "block.leadage.radio": "Radio",
   "block.leadage.radio_analyser": "Radio Analyser",
+  "block.leadage.diffusion_station": "Diffusion Station",
 
   "entity.leadage.lead_soldier": "Lead Soldier",
 
@@ -75,5 +81,24 @@
   "utils.leadage.send": "Start a message with ! to send it.",
 
   "chat.leadage.radio.empty": "§7[Radio] Empty message.",
-  "chat.leadage.radio.not_found": "§7[Radio] No transmitting radio found."
+  "chat.leadage.radio.not_found": "§7[Radio] No transmitting radio found.",
+
+  "ui.leadage.analyser.all_formatting": "All Formatting",
+  "ui.leadage.analyser.all_content": "All Content",
+
+  "ui.leadage.diffusion.wait": "Wait",
+  "ui.leadage.diffusion.msg": "Msg",
+  "ui.leadage.diffusion.sec": "sec",
+  "ui.leadage.diffusion.min": "min",
+  "ui.leadage.diffusion.add": "+ Add",
+  "ui.leadage.diffusion.empty": "No actions. Click + Add.",
+  "ui.leadage.diffusion.items": "Items",
+  "ui.leadage.diffusion.rotating": "Rotating",
+  "ui.leadage.diffusion.no_rotation": "No Rotation",
+  "ui.leadage.diffusion.valid_items": "Valid Variable Items:",
+  "ui.leadage.diffusion.available_options": "Available options:",
+
+  "diffusion.leadage.provider.clock": "Clock",
+  "diffusion.leadage.provider.compass": "Compass",
+  "diffusion.leadage.provider.weather": "Weather Sensor"
 }

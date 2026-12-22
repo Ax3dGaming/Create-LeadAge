@@ -4,10 +4,14 @@ import com.axedgaming.leadage.LeadAge;
 import com.axedgaming.leadage.client.render.LeadSoldierRenderer;
 import com.axedgaming.leadage.client.render.blockentity.RadioAnalyserRenderer;
 import com.axedgaming.leadage.client.render.layer.MaskingLayer;
+import com.axedgaming.leadage.client.screen.DiffusionStationScreen;
 import com.axedgaming.leadage.common.ModBlockEntities;
 import com.axedgaming.leadage.common.ModBlocks;
 import com.axedgaming.leadage.common.ModEntities;
+import com.axedgaming.leadage.common.ModMenus;
 import com.axedgaming.leadage.common.ModSpriteShifts;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -78,6 +82,15 @@ public class ClientSetup {
                     ModBlocks.RADIO.get(),
                     RenderType.translucent()
             );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.LEAD_ENCASED_COGWHEEL.get(),
+                    RenderType.cutoutMipped()
+            );
+            ItemBlockRenderTypes.setRenderLayer(
+                    ModBlocks.LEAD_ENCASED_LARGE_COGWHEEL.get(),
+                    RenderType.cutoutMipped()
+            );
+            MenuScreens.register(ModMenus.DIFFUSION_STATION.get(), DiffusionStationScreen::new);
         });
     }
 
@@ -86,5 +99,7 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.LEAD_SOLDIER.get(), LeadSoldierRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RADIO_ANALYSER_BE.get(),
                 RadioAnalyserRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.DIFFUSION_STATION_BE.get(),
+                ShaftRenderer::new);
     }
 }

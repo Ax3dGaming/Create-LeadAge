@@ -42,7 +42,7 @@ public class MaskingEffect extends MobEffect {
             if (!data.isMasked()) {
                 data.setMasked(true);
 
-                NetworkHandler.sendToTracking(
+                NetworkHandler.sendToTrackingAndSelf(
                         player,
                         new MaskingSyncPacket(player.getId(), true)
                 );
@@ -105,7 +105,7 @@ public class MaskingEffect extends MobEffect {
             if (data.isMasked()) {
                 data.setMasked(false);
 
-                NetworkHandler.sendToTracking(
+                NetworkHandler.sendToTrackingAndSelf(
                         player,
                         new MaskingSyncPacket(player.getId(), false)
                 );

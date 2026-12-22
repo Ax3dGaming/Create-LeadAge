@@ -15,6 +15,7 @@ public class MaskingAggroHandler {
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         if (!(event.getEntity() instanceof Mob mob)) return;
+        if (mob.level().isClientSide) return;
 
         LivingEntity target = mob.getTarget();
         if (!(target instanceof Player player)) return;
