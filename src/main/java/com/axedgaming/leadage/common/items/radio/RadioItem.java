@@ -65,7 +65,8 @@ public class RadioItem extends BlockItem implements IRadioFrequencyItem {
 
         if (level.isClientSide && !player.isShiftKeyDown() && !isLookingAtBlock(player, 10)) {
             int freq = RadioChannelHelper.getFrequency(stack);
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openItemFrequencyScreen(hand, freq));
+            ItemStack display = stack.copy();
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openItemFrequencyScreen(hand, freq, display));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

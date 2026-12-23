@@ -1,6 +1,7 @@
 package com.axedgaming.leadage.common.blocks.radio;
 
 import com.axedgaming.leadage.client.RadioClientHooks;
+import com.axedgaming.leadage.common.ModItems;
 import com.axedgaming.leadage.common.blocks.entity.RadioBlockEntity;
 import com.axedgaming.leadage.common.utils.RadioChannelHelper;
 import com.axedgaming.leadage.common.utils.RadioConstants;
@@ -82,7 +83,7 @@ public class RadioBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide && level.getBlockEntity(pos) instanceof RadioBlockEntity be) {
             int freq = be.getFrequency();
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openBlockFrequencyScreen(pos, freq));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openBlockFrequencyScreen(pos, freq, ModItems.RADIO.asStack()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

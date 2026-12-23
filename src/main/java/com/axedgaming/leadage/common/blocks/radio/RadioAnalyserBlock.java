@@ -2,6 +2,7 @@ package com.axedgaming.leadage.common.blocks.radio;
 
 import com.axedgaming.leadage.client.RadioClientHooks;
 import com.axedgaming.leadage.common.ModBlockEntities;
+import com.axedgaming.leadage.common.ModItems;
 import com.axedgaming.leadage.common.blocks.entity.RadioAnalyserBlockEntity;
 import com.axedgaming.leadage.common.items.TicketItem;
 import com.axedgaming.leadage.common.utils.RadioConstants;
@@ -145,7 +146,7 @@ public class RadioAnalyserBlock extends BaseEntityBlock {
                     boolean allFormatting = analyserBe.isAllFormatting();
                     boolean allContent = analyserBe.isAllContent();
                     DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                            RadioClientHooks.openAnalyserFrequencyScreen(pos, freq, allFormatting, allContent));
+                            RadioClientHooks.openAnalyserFrequencyScreen(pos, freq, allFormatting, allContent, ModItems.RADIO_ANALYSER.asStack()));
                     return InteractionResult.SUCCESS;
                 }
             }

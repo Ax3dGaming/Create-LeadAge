@@ -37,7 +37,8 @@ public class PortableRadioItem extends Item implements IRadioFrequencyItem {
 
         if (level.isClientSide && !player.isShiftKeyDown()) {
             int freq = RadioChannelHelper.getFrequency(stack);
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openItemFrequencyScreen(hand, freq));
+            ItemStack display = stack.copy();
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RadioClientHooks.openItemFrequencyScreen(hand, freq, display));
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
