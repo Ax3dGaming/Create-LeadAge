@@ -33,14 +33,15 @@ import java.util.List;
 
 public class DiffusionStationBlockEntity extends KineticBlockEntity implements MenuProvider {
 
-    public static final int SLOT_COUNT = 4;
-    public static final int MAX_ACTIONS = 12;
+    public static final int SLOT_COUNT = 3;
+    public static final int MAX_ACTIONS = 4;
 
     private int frequency = RadioConstants.DEFAULT_FREQUENCY;
     private final List<DiffusionAction> actions = new ArrayList<>();
     private int currentActionIndex = 0;
     private int waitTicksRemaining = 0;
-    private int sendCooldown = 0;
+    private boolean lastRedstoneState = false;
+    private boolean pulseArmed = false;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override
@@ -64,6 +65,36 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
 
     public DiffusionStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+        resetDefaultActions();
+    }
+
+    private void resetDefaultActions() {
+        actions.clear();
+        actions.add(DiffusionAction.sendMessageAction(""));
+        actions.add(DiffusionAction.waitAction(1, DiffusionAction.TimeUnit.SECONDS));
+    }
+
+    /**
+     * Ensures there are between 2 and MAX_ACTIONS actions and the final action is always WAIT (>= 1s).
+     */
+    private void sanitizeActions() {
+        if (actions.isEmpty()) {
+            resetDefaultActions();
+            return;
+        }
+
+        while (actions.size() > MAX_ACTIONS) {
+            actions.remove(actions.size() - 1);
+        }
+
+        DiffusionAction last = actions.get(actions.size() - 1);
+        if (last.getType() != DiffusionAction.Type.WAIT) {
+            if (actions.size() < MAX_ACTIONS) {
+                actions.add(DiffusionAction.waitAction(1, DiffusionAction.TimeUnit.SECONDS));
+            } else {
+                actions.set(actions.size() - 1, DiffusionAction.waitAction(1, DiffusionAction.TimeUnit.SECONDS));
+            }
+        }
     }
 
     public ItemStackHandler getInventory() {
@@ -97,9 +128,11 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
             }
         }
 
+        sanitizeActions();
+
         this.currentActionIndex = 0;
         this.waitTicksRemaining = 0;
-        this.sendCooldown = 0;
+        this.pulseArmed = false;
 
         setChanged();
         notifyUpdate();
@@ -117,13 +150,11 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
             return;
         }
 
+        boolean powered = serverLevel.hasNeighborSignal(worldPosition);
+
         // Only advance timers and actions while receiving rotational power
         if (!isRotating() || actions.isEmpty()) {
-            return;
-        }
-
-        if (sendCooldown > 0) {
-            sendCooldown--;
+            lastRedstoneState = powered;
             return;
         }
 
@@ -133,31 +164,45 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
 
         DiffusionAction current = actions.get(currentActionIndex);
 
-        if (current.getType() == DiffusionAction.Type.WAIT) {
-            if (waitTicksRemaining <= 0) {
-                waitTicksRemaining = current.getDurationTicks();
-            }
+        switch (current.getType()) {
+            case WAIT -> {
+                if (waitTicksRemaining <= 0) {
+                    waitTicksRemaining = current.getDurationTicks();
+                }
 
-            waitTicksRemaining--;
+                waitTicksRemaining--;
 
-            if (waitTicksRemaining <= 0) {
-                advanceAction();
-
-                if (!actions.isEmpty() && actions.get(currentActionIndex).getType() == DiffusionAction.Type.SEND_MESSAGE) {
-                    executeSendMessage(serverLevel, actions.get(currentActionIndex));
+                if (waitTicksRemaining <= 0) {
                     advanceAction();
                     if (!actions.isEmpty() && actions.get(currentActionIndex).getType() == DiffusionAction.Type.SEND_MESSAGE) {
-                        sendCooldown = 20;
+                        executeSendMessage(serverLevel, actions.get(currentActionIndex));
+                        advanceAction();
                     }
                 }
             }
-        } else if (current.getType() == DiffusionAction.Type.SEND_MESSAGE) {
-            executeSendMessage(serverLevel, current);
-            advanceAction();
-            if (!actions.isEmpty() && actions.get(currentActionIndex).getType() == DiffusionAction.Type.SEND_MESSAGE) {
-                sendCooldown = 20;
+            case SEND_MESSAGE -> {
+                executeSendMessage(serverLevel, current);
+                advanceAction();
+            }
+            case AWAIT_POWERED -> {
+                if (powered) {
+                    advanceAction();
+                }
+            }
+            case AWAIT_PULSE -> {
+                // If already powered when entering AWAIT_PULSE, wait for power to turn off first
+                if (!pulseArmed) {
+                    if (!powered) {
+                        pulseArmed = true;
+                    }
+                } else if (powered && !lastRedstoneState) {
+                    pulseArmed = false;
+                    advanceAction();
+                }
             }
         }
+
+        lastRedstoneState = powered;
     }
 
     private void executeSendMessage(ServerLevel serverLevel, DiffusionAction action) {
@@ -182,10 +227,12 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
         if (actions.isEmpty()) {
             currentActionIndex = 0;
             waitTicksRemaining = 0;
+            pulseArmed = false;
             return;
         }
         currentActionIndex = (currentActionIndex + 1) % actions.size();
         waitTicksRemaining = 0;
+        pulseArmed = false;
         setChanged();
         notifyUpdate();
     }
@@ -211,6 +258,8 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
         compound.putInt(RadioConstants.NBT_FREQUENCY, frequency);
         compound.putInt("CurrentActionIndex", currentActionIndex);
         compound.putInt("WaitTicksRemaining", waitTicksRemaining);
+        compound.putBoolean("LastRedstoneState", lastRedstoneState);
+        compound.putBoolean("PulseArmed", pulseArmed);
         compound.put("Inventory", inventory.serializeNBT());
 
         ListTag actionList = new ListTag();
@@ -230,9 +279,14 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
         );
         this.currentActionIndex = compound.getInt("CurrentActionIndex");
         this.waitTicksRemaining = compound.getInt("WaitTicksRemaining");
+        this.lastRedstoneState = compound.getBoolean("LastRedstoneState");
+        this.pulseArmed = compound.getBoolean("PulseArmed");
 
         if (compound.contains("Inventory")) {
-            inventory.deserializeNBT(compound.getCompound("Inventory"));
+            CompoundTag invTag = compound.getCompound("Inventory");
+            // Keep size fixed to SLOT_COUNT even when loading older 4-slot worlds
+            invTag.putInt("Size", SLOT_COUNT);
+            inventory.deserializeNBT(invTag);
         }
 
         this.actions.clear();
@@ -243,6 +297,7 @@ public class DiffusionStationBlockEntity extends KineticBlockEntity implements M
                 this.actions.add(DiffusionAction.load(actionList.getCompound(i)));
             }
         }
+        sanitizeActions();
     }
 
     @Override

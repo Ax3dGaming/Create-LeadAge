@@ -165,18 +165,9 @@ public class RadioFrequencyScreen extends Screen {
         }
     }
 
-    private int getCurrentStep() {
-        if (Screen.hasAltDown()) {
-            return RadioConstants.FAST_STEP;
-        }
-        if (Screen.hasShiftDown()) {
-            return RadioConstants.FINE_STEP;
-        }
-        return RadioConstants.NORMAL_STEP;
-    }
-
-    private static int snapFrequency(int raw, int step) {
+    private static int snapToWholeMHz(int raw) {
         int min = RadioConstants.MIN_FREQUENCY;
+        int step = RadioConstants.NORMAL_STEP;
         int offset = raw - min;
         int snapped = Math.round(offset / (float) step) * step;
         return RadioConstants.clampFrequency(min + snapped);
@@ -236,7 +227,7 @@ public class RadioFrequencyScreen extends Screen {
             if (isHoveringBar(mouseX, mouseY)) {
                 draggingBar = true;
                 int raw = mouseXToFrequency(mouseX - guiLeft());
-                setFrequencyWithSound(snapFrequency(raw, getCurrentStep()));
+                setFrequencyWithSound(snapToWholeMHz(raw));
                 return true;
             }
         }
@@ -247,7 +238,7 @@ public class RadioFrequencyScreen extends Screen {
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         if (draggingBar && button == 0) {
             int raw = mouseXToFrequency(mouseX - guiLeft());
-            setFrequencyWithSound(snapFrequency(raw, getCurrentStep()));
+            setFrequencyWithSound(snapToWholeMHz(raw));
             return true;
         }
         return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
@@ -264,14 +255,21 @@ public class RadioFrequencyScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        int step = getCurrentStep();
         int direction = delta > 0 ? 1 : -1;
-        setFrequencyWithSound(snapFrequency(this.frequency + direction * step, step));
+        setFrequencyWithSound(snapToWholeMHz(this.frequency + direction * RadioConstants.NORMAL_STEP));
         return true;
     }
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == 263) { // Left arrow: -0.1 MHz
+            setFrequencyWithSound(this.frequency - RadioConstants.FINE_STEP);
+            return true;
+        }
+        if (keyCode == 262) { // Right arrow: +0.1 MHz
+            setFrequencyWithSound(this.frequency + RadioConstants.FINE_STEP);
+            return true;
+        }
         if (keyCode == 257 || keyCode == 335) { // Enter
             confirmAndClose();
             return true;
@@ -321,10 +319,7 @@ public class RadioFrequencyScreen extends Screen {
                     x + CONFIRM_X + CONFIRM_W - 1, y + CONFIRM_Y + CONFIRM_H - 1, 0x33FFFFFF);
         }
 
-        // 6. Subtle step hint in the bottom-left grey bar
-        graphics.drawString(this.font, "Shift: 0.1 | Alt: 5.0", x + 10, y + 52, 0x606060, false);
-
-        // 7. 3D block/item display in the corner (Create style, next to the pointer arrow)
+        // 6. 3D block/item display in the corner (Create style, next to the pointer arrow)
         GuiGameElement.of(displayItem)
                 .<GuiGameElement.GuiRenderBuilder>at(x + PANEL_W + 6, y + PANEL_H - 38, 100)
                 .scale(2.8)
@@ -336,8 +331,8 @@ public class RadioFrequencyScreen extends Screen {
         if (isHoveringBar(mouseX, mouseY)) {
             graphics.renderComponentTooltip(this.font, List.of(
                     Component.literal(RadioChannelHelper.formatFrequency(frequency)).withStyle(ChatFormatting.GOLD),
-                    Component.literal("Scroll or drag to tune").withStyle(ChatFormatting.GRAY),
-                    Component.literal("Shift: 0.1 MHz | Alt: 5.0 MHz").withStyle(ChatFormatting.DARK_GRAY)
+                    Component.literal("Scroll or drag: 1.0 MHz").withStyle(ChatFormatting.GRAY),
+                    Component.literal("Left / Right arrows: 0.1 MHz").withStyle(ChatFormatting.DARK_GRAY)
             ), mouseX, mouseY);
         }
     }

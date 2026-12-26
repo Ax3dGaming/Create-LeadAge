@@ -17,11 +17,11 @@ import net.minecraftforge.items.SlotItemHandler;
 
 public class DiffusionStationMenu extends AbstractContainerMenu {
 
-    public static final int STATION_SLOT_START_X = 14;
-    public static final int STATION_SLOT_START_Y = 158;
-    public static final int PLAYER_INV_START_X = 74;
-    public static final int PLAYER_INV_START_Y = 152;
-    public static final int PLAYER_HOTBAR_Y = 210;
+    public static final int STATION_SLOT_START_X = 18;
+    public static final int STATION_SLOT_Y = 133;
+    public static final int PLAYER_INV_START_X = 4;
+    public static final int PLAYER_INV_START_Y = 178;
+    public static final int PLAYER_HOTBAR_Y = 236;
 
     private final DiffusionStationBlockEntity blockEntity;
     private final ContainerLevelAccess levelAccess;
@@ -37,16 +37,14 @@ public class DiffusionStationMenu extends AbstractContainerMenu {
                 ? ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos())
                 : ContainerLevelAccess.NULL;
 
-        // 4 Diffusion Station item slots (2x2 grid)
+        // 3 Diffusion Station variable item slots in the bottom grey bar
         if (blockEntity != null) {
             for (int i = 0; i < DiffusionStationBlockEntity.SLOT_COUNT; i++) {
-                int col = i % 2;
-                int row = i / 2;
                 addSlot(new SlotItemHandler(
                         blockEntity.getInventory(),
                         i,
-                        STATION_SLOT_START_X + col * 18,
-                        STATION_SLOT_START_Y + row * 18
+                        STATION_SLOT_START_X + i * 18,
+                        STATION_SLOT_Y
                 ) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
@@ -56,7 +54,7 @@ public class DiffusionStationMenu extends AbstractContainerMenu {
             }
         }
 
-        // Player inventory (3 rows x 9)
+        // Player inventory (3 rows x 9) below the Diffusion Station panel
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 addSlot(new Slot(

@@ -6,11 +6,14 @@ import net.minecraft.network.FriendlyByteBuf;
 public class DiffusionAction {
 
     public static final int MAX_MESSAGE_LENGTH = 120;
-    public static final int MAX_DURATION = 3600;
+    public static final int MIN_DURATION = 1;
+    public static final int MAX_DURATION = 60;
 
     public enum Type {
+        SEND_MESSAGE,
         WAIT,
-        SEND_MESSAGE
+        AWAIT_POWERED,
+        AWAIT_PULSE
     }
 
     public enum TimeUnit {
@@ -24,8 +27,8 @@ public class DiffusionAction {
     private String message;
 
     public DiffusionAction(Type type, int duration, TimeUnit timeUnit, String message) {
-        this.type = type != null ? type : Type.WAIT;
-        this.duration = Math.max(1, Math.min(MAX_DURATION, duration));
+        this.type = type != null ? type : Type.SEND_MESSAGE;
+        this.duration = Math.max(MIN_DURATION, Math.min(MAX_DURATION, duration));
         this.timeUnit = timeUnit != null ? timeUnit : TimeUnit.SECONDS;
         this.message = clampMessage(message);
     }
@@ -36,6 +39,14 @@ public class DiffusionAction {
 
     public static DiffusionAction sendMessageAction(String message) {
         return new DiffusionAction(Type.SEND_MESSAGE, 1, TimeUnit.SECONDS, message);
+    }
+
+    public static DiffusionAction awaitPoweredAction() {
+        return new DiffusionAction(Type.AWAIT_POWERED, 1, TimeUnit.SECONDS, "");
+    }
+
+    public static DiffusionAction awaitPulseAction() {
+        return new DiffusionAction(Type.AWAIT_PULSE, 1, TimeUnit.SECONDS, "");
     }
 
     private static String clampMessage(String text) {
@@ -50,7 +61,7 @@ public class DiffusionAction {
     }
 
     public void setType(Type type) {
-        this.type = type != null ? type : Type.WAIT;
+        this.type = type != null ? type : Type.SEND_MESSAGE;
     }
 
     public int getDuration() {
@@ -58,7 +69,7 @@ public class DiffusionAction {
     }
 
     public void setDuration(int duration) {
-        this.duration = Math.max(1, Math.min(MAX_DURATION, duration));
+        this.duration = Math.max(MIN_DURATION, Math.min(MAX_DURATION, duration));
     }
 
     public TimeUnit getTimeUnit() {
@@ -96,7 +107,7 @@ public class DiffusionAction {
     }
 
     public static DiffusionAction load(CompoundTag tag) {
-        Type type = Type.WAIT;
+        Type type = Type.SEND_MESSAGE;
         try {
             type = Type.valueOf(tag.getString("Type"));
         } catch (IllegalArgumentException ignored) {
@@ -108,7 +119,7 @@ public class DiffusionAction {
         } catch (IllegalArgumentException ignored) {
         }
 
-        int duration = tag.contains("Duration") ? tag.getInt("Duration") : 5;
+        int duration = tag.contains("Duration") ? tag.getInt("Duration") : 1;
         String message = tag.getString("Message");
         return new DiffusionAction(type, duration, unit, message);
     }

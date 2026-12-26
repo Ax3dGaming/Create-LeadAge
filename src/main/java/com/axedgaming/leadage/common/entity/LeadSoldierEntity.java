@@ -1,7 +1,7 @@
 package com.axedgaming.leadage.common.entity;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -71,6 +71,21 @@ public class LeadSoldierEntity extends Zombie {
     }
 
     @Override
+    public void setBaby(boolean baby) {
+        super.setBaby(false);
+    }
+
+    @Override
+    protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
+        // Prevent random vanilla zombie armor/weapons
+    }
+
+    @Override
+    protected boolean convertsInWater() {
+        return false;
+    }
+
+    @Override
     public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
@@ -78,7 +93,13 @@ public class LeadSoldierEntity extends Zombie {
             SpawnGroupData spawnData,
             CompoundTag tag
     ) {
-        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData, tag);
+        SpawnGroupData data = super.finalizeSpawn(
+                level,
+                difficulty,
+                reason,
+                new Zombie.ZombieGroupData(false, false),
+                tag
+        );
         this.setBaby(false);
         this.setCanBreakDoors(false);
         this.setCanPickUpLoot(false);
