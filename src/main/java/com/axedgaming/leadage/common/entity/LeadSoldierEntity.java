@@ -178,10 +178,10 @@ public class LeadSoldierEntity extends Zombie {
         boolean hasSword = getMainHandItem().getItem() instanceof SwordItem;
         boolean hasTunic = getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
 
-        if (hasSword && target instanceof Animal) return true;
-        if (hasTunic && target instanceof Monster) return true;
-
+        // Check LeadSoldierEntity BEFORE Monster (since LeadSoldierEntity extends Zombie -> Monster)
         if (target instanceof LeadSoldierEntity other) {
+            if (!hasSword) return false;
+
             ItemStack a = getItemBySlot(EquipmentSlot.CHEST);
             ItemStack b = other.getItemBySlot(EquipmentSlot.CHEST);
 
@@ -189,7 +189,11 @@ public class LeadSoldierEntity extends Zombie {
                     b.getItem() instanceof DyeableLeatherItem db) {
                 return da.getColor(a) != db.getColor(b);
             }
+            return false;
         }
+
+        if (hasSword && target instanceof Animal) return true;
+        if (hasTunic && target instanceof Monster) return true;
 
         return false;
     }
