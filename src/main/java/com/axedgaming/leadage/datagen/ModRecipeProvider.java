@@ -165,5 +165,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 )
                 .unlockedBy("has_lead_glass", has(ModBlocks.LEAD_GLASS.get()))
                 .save(output, CreateLeadAge.asResource("stonecutting/cutting_lead_glass"));
+
+        SingleItemRecipeBuilder.stonecutting(
+                        Ingredient.of(ModItems.LEAD_INGOT.get()),
+                        RecipeCategory.DECORATIONS,
+                        ModBlocks.LEAD_LADDER.get(),
+                        2
+                )
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
+                .save(output, CreateLeadAge.asResource("stonecutting/lead_ladder_from_lead_ingot"));
     }
 }

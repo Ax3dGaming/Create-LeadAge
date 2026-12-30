@@ -1,5 +1,7 @@
 package com.axedgaming.leadage.common;
 
+import com.simibubi.create.Create;
+import com.simibubi.create.content.decoration.MetalLadderBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -7,8 +9,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 
 import static com.axedgaming.leadage.CreateLeadAge.REGISTRATE;
@@ -161,6 +166,33 @@ public class ModBlocks {
                     prov.mcLoc("item/generated"),
                     "layer0",
                     prov.modLoc("block/lead_bars")
+            ))
+            .tag(ModTags.Items.LEAD)
+            .build()
+            .register();
+
+    public static final BlockEntry<MetalLadderBlock> LEAD_LADDER = REGISTRATE
+            .block("lead_ladder", MetalLadderBlock::new)
+            .initialProperties(() -> Blocks.LADDER)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).sound(SoundType.METAL).noOcclusion())
+            .tag(BlockTags.CLIMBABLE, BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate((ctx, prov) -> prov.horizontalBlock(
+                    ctx.get(),
+                    prov.models()
+                            .getBuilder(ctx.getName())
+                            .parent(new ModelFile.UncheckedModelFile(Create.asResource("block/ladder")))
+                            .renderType("cutout")
+                            .texture("0", prov.modLoc("block/lead_ladder_hoop"))
+                            .texture("1", prov.modLoc("block/lead_ladder"))
+                            .texture("particle", prov.modLoc("block/lead_ladder"))
+            ))
+            .lang("Lead Ladder")
+            .item()
+            .model((ctx, prov) -> prov.singleTexture(
+                    ctx.getName(),
+                    prov.mcLoc("item/generated"),
+                    "layer0",
+                    prov.modLoc("block/lead_ladder")
             ))
             .tag(ModTags.Items.LEAD)
             .build()

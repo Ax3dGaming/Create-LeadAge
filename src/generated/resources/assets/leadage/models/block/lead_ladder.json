@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/ladder",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "leadage:block/lead_ladder_hoop",
+    "1": "leadage:block/lead_ladder",
+    "particle": "leadage:block/lead_ladder"
+  }
+}

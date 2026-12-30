@@ -35,6 +35,7 @@ public class ModFrenchLangProvider extends LanguageProvider {
         add(ModBlocks.POLISHED_LEAD_GLASS.get(), "Verre au plomb poli");
         add(ModBlocks.TILED_LEAD_GLASS.get(), "Verre au plomb carrelé");
         add(ModBlocks.LEAD_BARS.get(), "Barreaux de plomb");
+        add(ModBlocks.LEAD_LADDER.get(), "Échelle en plomb");
 
         /* Config Screen */
         add("leadage.configuration.title", "Configuration de Create: Lead Age");
