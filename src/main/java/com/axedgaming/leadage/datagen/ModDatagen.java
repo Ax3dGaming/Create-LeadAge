@@ -15,6 +15,10 @@ public class ModDatagen {
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
+        if (event.includeClient()) {
+            generator.addProvider(true, new ModFrenchLangProvider(output));
+        }
+
         if (event.includeServer()) {
             generator.addProvider(true, new ModRecipeProvider(output, lookupProvider));
             ModCreateRecipeProvider.registerAll(generator, output, lookupProvider);

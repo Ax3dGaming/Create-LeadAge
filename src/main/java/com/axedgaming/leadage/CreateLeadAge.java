@@ -12,6 +12,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 @Mod(CreateLeadAge.MODID)
@@ -30,6 +31,9 @@ public class CreateLeadAge {
         ModItems.register();
 
         REGISTRATE.addRawLang("itemGroup.leadage", "Create: Lead Age");
+        Config.registerLang();
+
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
 
         modEventBus.addListener(ModDatagen::gatherData);
     }
