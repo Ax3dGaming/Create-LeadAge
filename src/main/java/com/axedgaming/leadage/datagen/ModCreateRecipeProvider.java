@@ -3,8 +3,10 @@ package com.axedgaming.leadage.datagen;
 import com.axedgaming.leadage.CreateLeadAge;
 import com.axedgaming.leadage.common.ModBlocks;
 import com.axedgaming.leadage.common.ModItems;
+import com.axedgaming.leadage.common.ModTags;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.api.data.recipe.CrushingRecipeGen;
+import com.simibubi.create.api.data.recipe.ItemApplicationRecipeGen;
 import com.simibubi.create.api.data.recipe.MixingRecipeGen;
 import com.simibubi.create.api.data.recipe.PolishingRecipeGen;
 import com.simibubi.create.api.data.recipe.PressingRecipeGen;
@@ -29,6 +31,7 @@ public class ModCreateRecipeProvider {
         generator.addProvider(true, new Pressing(output, registries));
         generator.addProvider(true, new Mixing(output, registries));
         generator.addProvider(true, new Polishing(output, registries));
+        generator.addProvider(true, new ItemApplication(output, registries));
     }
 
     public static class Crushing extends CrushingRecipeGen {
@@ -100,5 +103,17 @@ public class ModCreateRecipeProvider {
         final GeneratedRecipe LEAD_GLASS = create("lead_glass", b -> b
                 .require(ModBlocks.LEAD_GLASS.get())
                 .output(ModBlocks.POLISHED_LEAD_GLASS.get(), 1));
+    }
+
+    public static class ItemApplication extends ItemApplicationRecipeGen {
+        public ItemApplication(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries, CreateLeadAge.MODID);
+        }
+
+        final GeneratedRecipe LEAD_CASING = woodCasingTag(
+                "lead",
+                () -> ModTags.Items.INGOTS_LEAD,
+                ModBlocks.LEAD_CASING::get
+        );
     }
 }

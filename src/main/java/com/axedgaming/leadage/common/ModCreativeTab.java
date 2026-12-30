@@ -51,6 +51,7 @@ public class ModCreativeTab {
                         output.accept(ModBlocks.TILED_LEAD_GLASS);
                         output.accept(ModBlocks.LEAD_BARS);
                         output.accept(ModBlocks.LEAD_LADDER);
+                        output.accept(ModBlocks.LEAD_CASING);
                     })
                     .build());
 

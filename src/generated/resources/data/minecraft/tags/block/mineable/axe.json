@@ -1,0 +1,9 @@
+{
+  "values": [
+    "leadage:lead_casing",
+    "leadage:lead_encased_fluid_pipe",
+    "leadage:lead_encased_shaft",
+    "leadage:lead_encased_cogwheel",
+    "leadage:lead_encased_large_cogwheel"
+  ]
+}

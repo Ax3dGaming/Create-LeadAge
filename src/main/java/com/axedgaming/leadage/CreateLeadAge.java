@@ -1,6 +1,7 @@
 package com.axedgaming.leadage;
 
 import com.axedgaming.leadage.common.ModAttachments;
+import com.axedgaming.leadage.common.ModBlockEntities;
 import com.axedgaming.leadage.common.ModBlocks;
 import com.axedgaming.leadage.common.ModCreativeTab;
 import com.axedgaming.leadage.common.ModDataComponents;
@@ -44,6 +45,7 @@ public class CreateLeadAge {
 
         ModGameRules.register();
         ModBlocks.register();
+        ModBlockEntities.register();
         ModItems.register();
 
         registerEnglishLang();

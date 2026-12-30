@@ -1,10 +1,27 @@
 package com.axedgaming.leadage.common;
 
+import com.axedgaming.leadage.common.blocks.LaEncasedCogwheelBlock;
+import com.axedgaming.leadage.common.blocks.LaEncasedPipeBlock;
+import com.axedgaming.leadage.common.blocks.LaEncasedShaftBlock;
 import com.axedgaming.leadage.common.blocks.LeadSoldierHeadBlock;
 import com.axedgaming.leadage.common.items.LeadSoldierHeadItem;
+import com.axedgaming.leadage.common.utils.EncasedPipes;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.decoration.MetalLadderBlock;
+import com.simibubi.create.content.decoration.encasing.CasingBlock;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogCTBehaviour;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
+import com.simibubi.create.foundation.data.BuilderTransformers;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import net.createmod.catnip.data.Couple;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -19,6 +36,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 
 import static com.axedgaming.leadage.CreateLeadAge.REGISTRATE;
+import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 
 public class ModBlocks {
 
@@ -219,6 +237,84 @@ public class ModBlocks {
             .item(LeadSoldierHeadItem::new)
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/lead_soldier_head")))
             .build()
+            .register();
+
+    /* Casing & Encased Blocks */
+    public static final BlockEntry<CasingBlock> LEAD_CASING = REGISTRATE
+            .block("lead_casing", CasingBlock::new)
+            .initialProperties(LEAD_BLOCK)
+            .transform(BuilderTransformers.casing(() -> ModSpriteShifts.LEAD_CASING))
+            .lang("Lead Casing")
+            .register();
+
+    public static final BlockEntry<LaEncasedPipeBlock> LEAD_ENCASED_FLUID_PIPE =
+            EncasedPipes.createEncasedFluidPipe(
+                    "lead",
+                    LEAD_CASING::get,
+                    ModSpriteShifts.LEAD_CASING
+            );
+
+    public static final BlockEntry<LaEncasedShaftBlock> LEAD_ENCASED_SHAFT = REGISTRATE
+            .block("lead_encased_shaft", p -> new LaEncasedShaftBlock(p, LEAD_CASING::get))
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.noOcclusion())
+            .transform(axeOrPickaxe())
+            .blockstate(NonNullBiConsumer.noop())
+            .loot((p, b) -> p.dropOther(b, AllBlocks.SHAFT.get()))
+            .transform(EncasingRegistry.addVariantTo(AllBlocks.SHAFT))
+            .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(ModSpriteShifts.LEAD_CASING)))
+            .onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(
+                    block,
+                    ModSpriteShifts.LEAD_CASING,
+                    (s, f) -> f.getAxis() != s.getValue(EncasedShaftBlock.AXIS)
+            )))
+            .lang("Lead Encased Shaft")
+            .register();
+
+    public static final BlockEntry<LaEncasedCogwheelBlock> LEAD_ENCASED_COGWHEEL = REGISTRATE
+            .block("lead_encased_cogwheel", p -> new LaEncasedCogwheelBlock(p, false, LEAD_CASING::get))
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.noOcclusion())
+            .transform(axeOrPickaxe())
+            .blockstate(NonNullBiConsumer.noop())
+            .loot((p, b) -> p.dropOther(b, AllBlocks.COGWHEEL.get()))
+            .transform(EncasingRegistry.addVariantTo(AllBlocks.COGWHEEL))
+            .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCogCTBehaviour(
+                    ModSpriteShifts.LEAD_CASING,
+                    Couple.create(
+                            ModSpriteShifts.LEAD_ENCASED_COGWHEEL_SIDE,
+                            ModSpriteShifts.LEAD_ENCASED_COGWHEEL_OTHERSIDE
+                    )
+            )))
+            .onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(
+                    block,
+                    ModSpriteShifts.LEAD_CASING,
+                    (s, f) -> f.getAxis() == s.getValue(EncasedCogwheelBlock.AXIS)
+                            && !s.getValue(f.getAxisDirection() == Direction.AxisDirection.POSITIVE
+                            ? EncasedCogwheelBlock.TOP_SHAFT
+                            : EncasedCogwheelBlock.BOTTOM_SHAFT)
+            )))
+            .lang("Lead Encased Cogwheel")
+            .register();
+
+    public static final BlockEntry<LaEncasedCogwheelBlock> LEAD_ENCASED_LARGE_COGWHEEL = REGISTRATE
+            .block("lead_encased_large_cogwheel", p -> new LaEncasedCogwheelBlock(p, true, LEAD_CASING::get))
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.noOcclusion())
+            .transform(axeOrPickaxe())
+            .blockstate(NonNullBiConsumer.noop())
+            .loot((p, b) -> p.dropOther(b, AllBlocks.LARGE_COGWHEEL.get()))
+            .transform(EncasingRegistry.addVariantTo(AllBlocks.LARGE_COGWHEEL))
+            .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCogCTBehaviour(ModSpriteShifts.LEAD_CASING)))
+            .onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(
+                    block,
+                    ModSpriteShifts.LEAD_CASING,
+                    (s, f) -> f.getAxis() == s.getValue(EncasedCogwheelBlock.AXIS)
+                            && !s.getValue(f.getAxisDirection() == Direction.AxisDirection.POSITIVE
+                            ? EncasedCogwheelBlock.TOP_SHAFT
+                            : EncasedCogwheelBlock.BOTTOM_SHAFT)
+            )))
+            .lang("Lead Encased Large Cogwheel")
             .register();
 
     public static void register() {}

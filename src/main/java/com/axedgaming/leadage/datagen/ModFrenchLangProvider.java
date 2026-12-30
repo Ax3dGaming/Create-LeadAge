@@ -81,6 +81,13 @@ public class ModFrenchLangProvider extends LanguageProvider {
         add(ModBlocks.LEAD_BARS.get(), "Barreaux de plomb");
         add(ModBlocks.LEAD_LADDER.get(), "Échelle en plomb");
 
+        /* Casing & Encased Blocks */
+        add(ModBlocks.LEAD_CASING.get(), "Revêtement en plomb");
+        add(ModBlocks.LEAD_ENCASED_FLUID_PIPE.get(), "Tuyau de fluide enrobé de plomb");
+        add(ModBlocks.LEAD_ENCASED_SHAFT.get(), "Arbre enrobé de plomb");
+        add(ModBlocks.LEAD_ENCASED_COGWHEEL.get(), "Roue dentée enrobée de plomb");
+        add(ModBlocks.LEAD_ENCASED_LARGE_COGWHEEL.get(), "Grande roue dentée enrobée de plomb");
+
         /* Config Screen */
         add("leadage.configuration.title", "Configuration de Create: Lead Age");
         add("leadage.configuration.section.leadage.common.toml", "Paramètres communs");
