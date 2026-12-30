@@ -14,6 +14,7 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.Tags;
 
 import static com.axedgaming.leadage.CreateLeadAge.REGISTRATE;
@@ -121,6 +122,23 @@ public class ModItems {
             .model((ctx, prov) -> prov.handheld(ctx))
             .tag(ModTags.Items.LEAD, ModTags.Items.LEAD_TOOLS, ItemTags.SWORDS)
             .lang("Lead Sword")
+            .register();
+
+    /* Lead Soldier Items */
+    public static final ItemEntry<Item> INCOMPLETE_LEAD_SOLDIER_HEAD = REGISTRATE
+            .item("incomplete_lead_soldier_head", Item::new)
+            .lang("Incomplete Lead Soldier Head")
+            .register();
+
+    public static final ItemEntry<DeferredSpawnEggItem> LEAD_SOLDIER_SPAWN_EGG = REGISTRATE
+            .item("lead_soldier_spawn_egg", p -> new DeferredSpawnEggItem(
+                    ModEntities.LEAD_SOLDIER,
+                    0xB7B7B7,
+                    0x2B2B2B,
+                    p
+            ))
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.mcLoc("item/template_spawn_egg")))
+            .lang("Lead Soldier Spawn Egg")
             .register();
 
     public static void register() {}

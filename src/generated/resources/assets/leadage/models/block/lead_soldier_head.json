@@ -1,0 +1,9 @@
+{
+  "parent": "leadage:custom/golem_head",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "leadage:block/golem_head",
+    "all": "leadage:block/golem_head",
+    "particle": "leadage:block/lead_block"
+  }
+}

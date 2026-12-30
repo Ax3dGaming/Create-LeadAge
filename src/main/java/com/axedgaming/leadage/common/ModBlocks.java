@@ -1,5 +1,7 @@
 package com.axedgaming.leadage.common;
 
+import com.axedgaming.leadage.common.blocks.LeadSoldierHeadBlock;
+import com.axedgaming.leadage.common.items.LeadSoldierHeadItem;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.decoration.MetalLadderBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -195,6 +197,27 @@ public class ModBlocks {
                     prov.modLoc("block/lead_ladder")
             ))
             .tag(ModTags.Items.LEAD)
+            .build()
+            .register();
+
+    public static final BlockEntry<LeadSoldierHeadBlock> LEAD_SOLDIER_HEAD = REGISTRATE
+            .block("lead_soldier_head", LeadSoldierHeadBlock::new)
+            .initialProperties(LEAD_BLOCK)
+            .properties(p -> p.noOcclusion().requiresCorrectToolForDrops())
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL)
+            .blockstate((ctx, prov) -> prov.horizontalBlock(
+                    ctx.get(),
+                    prov.models()
+                            .getBuilder(ctx.getName())
+                            .parent(new ModelFile.UncheckedModelFile(prov.modLoc("custom/golem_head")))
+                            .renderType("cutout")
+                            .texture("0", prov.modLoc("block/golem_head"))
+                            .texture("all", prov.modLoc("block/golem_head"))
+                            .texture("particle", prov.modLoc("block/lead_block"))
+            ))
+            .lang("Lead Soldier Head")
+            .item(LeadSoldierHeadItem::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/lead_soldier_head")))
             .build()
             .register();
 

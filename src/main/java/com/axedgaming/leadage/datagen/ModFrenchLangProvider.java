@@ -33,6 +33,16 @@ public class ModFrenchLangProvider extends LanguageProvider {
         add(ModItems.LEAD_SWORD.get(), "Épée en plomb");
         add(ModItems.LEAD_HOE.get(), "Houe en plomb");
 
+        /* Lead Soldier */
+        add(ModItems.INCOMPLETE_LEAD_SOLDIER_HEAD.get(), "Tête de soldat de plomb incomplète");
+        add(ModBlocks.LEAD_SOLDIER_HEAD.get(), "Tête de soldat de plomb");
+        add(ModItems.LEAD_SOLDIER_SPAWN_EGG.get(), "Œuf d'apparition de soldat de plomb");
+        add("entity.leadage.lead_soldier", "Soldat de plomb");
+        add("tooltip.leadage.soldier_head.summary",
+                "§2Les §aSoldats de plomb §2sont de solides golems\ncapables d'accomplir plusieurs tâches.\nÉquipés d'une épée, ils §achassent les animaux\nproches§2, et §aattaquent les monstres §2lorsqu'ils\nportent une §atunique en cuir§2. Ils font aussi\nd'excellents §aconducteurs de train§2.");
+        add("tooltip.leadage.soldier_head.place",
+                "§7Placé sur un Bloc de plomb\n §2Crée un §aSoldat de plomb§2.");
+
         /* Effects */
         add("effect.leadage.masking", "Masquage");
         add("effect.leadage.saturnism", "Saturnisme");

@@ -8,6 +8,7 @@
     "leadage:lead_tiles",
     "leadage:lead_plates",
     "leadage:lead_bars",
-    "leadage:lead_ladder"
+    "leadage:lead_ladder",
+    "leadage:lead_soldier_head"
   ]
 }

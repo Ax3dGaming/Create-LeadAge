@@ -27,6 +27,9 @@ public class ModCreativeTab {
                         output.accept(ModItems.LEAD_SALT);
                         output.accept(ModItems.CERUSE);
                         output.accept(ModItems.DIVING_WEIGHT);
+                        output.accept(ModItems.INCOMPLETE_LEAD_SOLDIER_HEAD);
+                        output.accept(ModBlocks.LEAD_SOLDIER_HEAD);
+                        output.accept(ModItems.LEAD_SOLDIER_SPAWN_EGG);
 
                         /* Tools */
                         output.accept(ModItems.LEAD_PICKAXE);

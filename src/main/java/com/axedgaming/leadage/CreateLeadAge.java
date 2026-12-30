@@ -5,6 +5,7 @@ import com.axedgaming.leadage.common.ModBlocks;
 import com.axedgaming.leadage.common.ModCreativeTab;
 import com.axedgaming.leadage.common.ModDataComponents;
 import com.axedgaming.leadage.common.ModEffects;
+import com.axedgaming.leadage.common.ModEntities;
 import com.axedgaming.leadage.common.ModGameRules;
 import com.axedgaming.leadage.common.ModItems;
 import com.axedgaming.leadage.common.ModRecipes;
@@ -37,6 +38,7 @@ public class CreateLeadAge {
         ModDataComponents.register(modEventBus);
         ModAttachments.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModEntities.register(modEventBus);
         ModRecipes.register(modEventBus);
         ModCreativeTab.register(modEventBus);
 
@@ -57,6 +59,9 @@ public class CreateLeadAge {
     private static void registerEnglishLang() {
         REGISTRATE.addRawLang("itemGroup.leadage", "Create: Lead Age");
 
+        /* Entities */
+        REGISTRATE.addRawLang("entity.leadage.lead_soldier", "Lead Soldier");
+
         /* Effects */
         REGISTRATE.addRawLang("effect.leadage.masking", "Masking");
         REGISTRATE.addRawLang("effect.leadage.saturnism", "Saturnism");
@@ -74,6 +79,10 @@ public class CreateLeadAge {
         REGISTRATE.addRawLang("tooltip.leadage.ceruse.summary", "§2Usable on you or on someone");
         REGISTRATE.addRawLang("tooltip.leadage.ceruse.used",
                 "§aMakes your skin white§2, §ahides your nametag§2,\nand §areduces the distance where mobs\nfollow you to %1$s §ablocks.\n§2For §a%2$s§as");
+        REGISTRATE.addRawLang("tooltip.leadage.soldier_head.summary",
+                "§aLead Soldiers §2are strong golems\nable to perform multiple tasks.\nWhen given a sword, they'll be able\nto §ahunt nearby animals§2, and\n§awill attack monsters §2when wearing\na §aLeather Tunic§2. They also are\ngreat looking §aTrain Drivers§2.");
+        REGISTRATE.addRawLang("tooltip.leadage.soldier_head.place",
+                "§7When placed on Block Of Lead\n §2Creates a §aLead Soldier§2.");
 
         /* Saturnism wake-up messages */
         REGISTRATE.addRawLang("message.leadage.saturnism.none", "§aSaturnism: §20");

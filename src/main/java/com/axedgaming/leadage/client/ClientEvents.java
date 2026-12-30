@@ -1,8 +1,10 @@
 package com.axedgaming.leadage.client;
 
 import com.axedgaming.leadage.CreateLeadAge;
+import com.axedgaming.leadage.client.render.LeadSoldierRenderer;
 import com.axedgaming.leadage.client.render.layer.MaskingLayer;
 import com.axedgaming.leadage.common.ModAttachments;
+import com.axedgaming.leadage.common.ModEntities;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +17,11 @@ import net.neoforged.neoforge.common.util.TriState;
 
 @EventBusSubscriber(modid = CreateLeadAge.MODID, value = Dist.CLIENT)
 public final class ClientEvents {
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.LEAD_SOLDIER.get(), LeadSoldierRenderer::new);
+    }
 
     @SubscribeEvent
     public static void onAddLayers(EntityRenderersEvent.AddLayers event) {

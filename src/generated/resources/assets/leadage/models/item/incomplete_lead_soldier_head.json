@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "leadage:item/incomplete_lead_soldier_head"
+  }
+}
