@@ -48,6 +48,12 @@ public class ModCreateRecipeProvider {
                 .duration(150)
                 .require(ModItems.RAW_GALENA.get())
                 .output(ModItems.CRUSHED_GALENA.get(), 1));
+
+        final GeneratedRecipe LEAD_INGOT = create("lead_ingot", b -> b
+                .duration(150)
+                .require(ModItems.LEAD_INGOT.get())
+                .output(ModItems.LEAD_SALT.get(), 1)
+                .output(0.1F, ModItems.CERUSE.get(), 1));
     }
 
     public static class Washing extends WashingRecipeGen {

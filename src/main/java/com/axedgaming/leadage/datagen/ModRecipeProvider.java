@@ -3,6 +3,7 @@ package com.axedgaming.leadage.datagen;
 import com.axedgaming.leadage.CreateLeadAge;
 import com.axedgaming.leadage.common.ModBlocks;
 import com.axedgaming.leadage.common.ModItems;
+import com.axedgaming.leadage.common.recipe.SaltInfusionRecipe;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -12,6 +13,8 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.concurrent.CompletableFuture;
@@ -79,6 +82,63 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
                 .save(output, CreateLeadAge.asResource("crafting/lead_bars"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DIVING_WEIGHT.get(), 2)
+                .pattern("NNN")
+                .pattern("NNN")
+                .define('N', ModItems.LEAD_NUGGET.get())
+                .unlockedBy("has_lead_nugget", has(ModItems.LEAD_NUGGET.get()))
+                .save(output, CreateLeadAge.asResource("crafting/diving_weight"));
+
+        /* Lead Tools */
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LEAD_PICKAXE.get())
+                .pattern("III")
+                .pattern(" S ")
+                .pattern(" S ")
+                .define('I', ModItems.LEAD_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
+                .save(output, CreateLeadAge.asResource("crafting/lead_pickaxe"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LEAD_AXE.get())
+                .pattern("II")
+                .pattern("IS")
+                .pattern(" S")
+                .define('I', ModItems.LEAD_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
+                .save(output, CreateLeadAge.asResource("crafting/lead_axe"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LEAD_SHOVEL.get())
+                .pattern("I")
+                .pattern("S")
+                .pattern("S")
+                .define('I', ModItems.LEAD_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
+                .save(output, CreateLeadAge.asResource("crafting/lead_shovel"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.LEAD_SWORD.get())
+                .pattern("I")
+                .pattern("I")
+                .pattern("S")
+                .define('I', ModItems.LEAD_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
+                .save(output, CreateLeadAge.asResource("crafting/lead_sword"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LEAD_HOE.get())
+                .pattern("II")
+                .pattern(" S")
+                .pattern(" S")
+                .define('I', ModItems.LEAD_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get()))
+                .save(output, CreateLeadAge.asResource("crafting/lead_hoe"));
+
+        /* Special Recipe: Salt Infusion */
+        SpecialRecipeBuilder.special(SaltInfusionRecipe::new)
+                .save(output, CreateLeadAge.asResource("salt_infusion"));
+
         /* Smelting & Blasting */
         SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(ModItems.RAW_GALENA.get()),
@@ -119,6 +179,26 @@ public class ModRecipeProvider extends RecipeProvider {
                 )
                 .unlockedBy("has_crushed_galena", has(ModItems.CRUSHED_GALENA.get()))
                 .save(output, CreateLeadAge.asResource("blasting/lead_ingot_from_blasting_crushed_galena"));
+
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModItems.LEAD_SALT.get()),
+                        RecipeCategory.MISC,
+                        ModItems.LEAD_INGOT.get(),
+                        0.7F,
+                        200
+                )
+                .unlockedBy("has_lead_salt", has(ModItems.LEAD_SALT.get()))
+                .save(output, CreateLeadAge.asResource("smelting/lead_ingot_from_smelting_lead_salt"));
+
+        SimpleCookingRecipeBuilder.blasting(
+                        Ingredient.of(ModItems.LEAD_SALT.get()),
+                        RecipeCategory.MISC,
+                        ModItems.LEAD_INGOT.get(),
+                        0.7F,
+                        100
+                )
+                .unlockedBy("has_lead_salt", has(ModItems.LEAD_SALT.get()))
+                .save(output, CreateLeadAge.asResource("blasting/lead_ingot_from_blasting_lead_salt"));
 
         /* Stonecutting */
         SingleItemRecipeBuilder.stonecutting(

@@ -11,6 +11,8 @@ public class ModTags {
 
     public static class Items {
         public static final TagKey<Item> LEAD = modTag("lead");
+        public static final TagKey<Item> LEAD_POISONED = modTag("lead_poisoned");
+        public static final TagKey<Item> LEAD_TOOLS = modTag("lead_tools");
 
         public static final TagKey<Item> ORES_LEAD = commonTag("ores/lead");
         public static final TagKey<Item> RAW_MATERIALS_LEAD = commonTag("raw_materials/lead");

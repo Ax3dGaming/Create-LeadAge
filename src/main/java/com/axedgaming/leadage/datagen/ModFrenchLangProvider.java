@@ -23,6 +23,40 @@ public class ModFrenchLangProvider extends LanguageProvider {
         add(ModItems.LEAD_NUGGET.get(), "Pépite de plomb");
         add(ModItems.LEAD_SHEET.get(), "Plaque de plomb");
 
+        /* Complex Items & Tools */
+        add(ModItems.LEAD_SALT.get(), "Sel de plomb");
+        add(ModItems.CERUSE.get(), "Céruse");
+        add(ModItems.DIVING_WEIGHT.get(), "Poids de plongée");
+        add(ModItems.LEAD_PICKAXE.get(), "Pioche en plomb");
+        add(ModItems.LEAD_AXE.get(), "Hache en plomb");
+        add(ModItems.LEAD_SHOVEL.get(), "Pelle en plomb");
+        add(ModItems.LEAD_SWORD.get(), "Épée en plomb");
+        add(ModItems.LEAD_HOE.get(), "Houe en plomb");
+
+        /* Effects */
+        add("effect.leadage.masking", "Masquage");
+        add("effect.leadage.saturnism", "Saturnisme");
+
+        /* Tooltips */
+        add("tooltip.leadage.hint", "§8Maintenez [§7Maj§8] pour le résumé");
+        add("tooltip.leadage.hint_pressed", "§8Maintenez [§fMaj§8] pour le résumé");
+        add("tooltip.leadage.when_used", "§7Lors de l'utilisation");
+        add("tooltip.leadage.diving_weight.summary",
+                "§2Permet de devenir §aplus lourd§2\nselon le nombre de poids de plongée transportés.\n\n§2Plus vous en portez, plus vous êtes lourd\njusqu'à§a %1$s §apoids de plongée§2.\n\n§2Permet de couler plus vite, réduire vos sauts\nou mieux contrôler vos déplacements\navec des jambières de plongée.");
+        add("tooltip.leadage.diving_weight.when_held", "§7En inventaire");
+        add("tooltip.leadage.diving_weight.effect", "§2Vous rend §aplus lourd§2.");
+        add("tooltip.leadage.salt.summary",
+                "§2Transforme l'§aHerbe en Terre\n§2et la §aTerre labourée en Terre stérile§2\ndans un rayon de §a%1$s §2blocs.\n§2Combiné avec §an'importe quelle nourriture,\n§2l'§aempoisonne au plomb");
+        add("tooltip.leadage.ceruse.summary", "§2Utilisable sur vous ou sur un autre joueur");
+        add("tooltip.leadage.ceruse.used",
+                "§aBlanchit votre peau§2, §acache votre pseudo§2,\net §aréduit la portée de détection des mobs\nà %1$s §ablocs.\n§2Pendant §a%2$s§as");
+
+        /* Saturnism wake-up messages */
+        add("message.leadage.saturnism.none", "§aSaturnisme : §20");
+        add("message.leadage.saturnism.low", "§aSaturnisme : §e%1$s");
+        add("message.leadage.saturnism.mid", "§aSaturnisme : §6%1$s");
+        add("message.leadage.saturnism.high", "§aSaturnisme : §c%1$s");
+
         /* Simple Blocks */
         add(ModBlocks.LEAD_GLANCE.get(), "Minerai de galène");
         add(ModBlocks.LEAD_BLOCK.get(), "Bloc de plomb");

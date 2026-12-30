@@ -18,14 +18,24 @@ public class ModCreativeTab {
                     .title(Component.translatable("itemGroup.leadage"))
                     .icon(() -> ModItems.RAW_GALENA.asStack())
                     .displayItems((params, output) -> {
-                        /* Simple Items */
+                        /* Items */
                         output.accept(ModItems.RAW_GALENA);
                         output.accept(ModItems.CRUSHED_GALENA);
                         output.accept(ModItems.LEAD_INGOT);
                         output.accept(ModItems.LEAD_NUGGET);
                         output.accept(ModItems.LEAD_SHEET);
+                        output.accept(ModItems.LEAD_SALT);
+                        output.accept(ModItems.CERUSE);
+                        output.accept(ModItems.DIVING_WEIGHT);
 
-                        /* Simple Blocks */
+                        /* Tools */
+                        output.accept(ModItems.LEAD_PICKAXE);
+                        output.accept(ModItems.LEAD_AXE);
+                        output.accept(ModItems.LEAD_SHOVEL);
+                        output.accept(ModItems.LEAD_SWORD);
+                        output.accept(ModItems.LEAD_HOE);
+
+                        /* Blocks */
                         output.accept(ModBlocks.LEAD_GLANCE);
                         output.accept(ModBlocks.LEAD_BLOCK);
                         output.accept(ModBlocks.LEAD_BRICKS);

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lead_salt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "leadage:lead_salt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "leadage:blasting/lead_ingot_from_blasting_lead_salt"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lead_salt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "leadage:blasting/lead_ingot_from_blasting_lead_salt"
+    ]
+  }
+}

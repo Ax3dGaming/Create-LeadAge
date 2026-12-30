@@ -1,11 +1,19 @@
 package com.axedgaming.leadage;
 
+import com.axedgaming.leadage.common.ModAttachments;
 import com.axedgaming.leadage.common.ModBlocks;
 import com.axedgaming.leadage.common.ModCreativeTab;
+import com.axedgaming.leadage.common.ModDataComponents;
+import com.axedgaming.leadage.common.ModEffects;
+import com.axedgaming.leadage.common.ModGameRules;
 import com.axedgaming.leadage.common.ModItems;
+import com.axedgaming.leadage.common.ModRecipes;
+import com.axedgaming.leadage.common.ModTags;
+import com.axedgaming.leadage.common.network.ModNetworking;
 import com.axedgaming.leadage.datagen.ModDatagen;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.tterrag.registrate.providers.ProviderType;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -26,16 +34,52 @@ public class CreateLeadAge {
     public CreateLeadAge(IEventBus modEventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(modEventBus);
 
+        ModDataComponents.register(modEventBus);
+        ModAttachments.register(modEventBus);
+        ModEffects.register(modEventBus);
+        ModRecipes.register(modEventBus);
         ModCreativeTab.register(modEventBus);
+
+        ModGameRules.register();
         ModBlocks.register();
         ModItems.register();
 
-        REGISTRATE.addRawLang("itemGroup.leadage", "Create: Lead Age");
+        registerEnglishLang();
         Config.registerLang();
+        REGISTRATE.addDataGenerator(ProviderType.ITEM_TAGS, prov -> prov.addTag(ModTags.Items.LEAD_POISONED));
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
 
+        modEventBus.addListener(ModNetworking::register);
         modEventBus.addListener(ModDatagen::gatherData);
+    }
+
+    private static void registerEnglishLang() {
+        REGISTRATE.addRawLang("itemGroup.leadage", "Create: Lead Age");
+
+        /* Effects */
+        REGISTRATE.addRawLang("effect.leadage.masking", "Masking");
+        REGISTRATE.addRawLang("effect.leadage.saturnism", "Saturnism");
+
+        /* Tooltips */
+        REGISTRATE.addRawLang("tooltip.leadage.hint", "§8Hold [§7Shift§8] for Summary");
+        REGISTRATE.addRawLang("tooltip.leadage.hint_pressed", "§8Hold [§fShift§8] for Summary");
+        REGISTRATE.addRawLang("tooltip.leadage.when_used", "§7When Used");
+        REGISTRATE.addRawLang("tooltip.leadage.diving_weight.summary",
+                "§2Allows you to turn §aheavier§2\ndepending on how many Diving Weights you hold.\n\n§2The more you hold, the heavier you'll get\nup to§a %1$s §aDiving Weights§2.\n\n§2Use it to sink faster, reduce your jumps\nor gain better control of your movements\nwhile using Diving Leggings.");
+        REGISTRATE.addRawLang("tooltip.leadage.diving_weight.when_held", "§7When Held");
+        REGISTRATE.addRawLang("tooltip.leadage.diving_weight.effect", "§2Makes you §aheavier§2.");
+        REGISTRATE.addRawLang("tooltip.leadage.salt.summary",
+                "§2Turns §aGrass into Dirt\n§2and §aFarmland into Coarse Dirt§2\nin a §a%1$s §2blocks radius.\n§2When combined with §aany type of food,\n§2makes it §apoisoned with lead");
+        REGISTRATE.addRawLang("tooltip.leadage.ceruse.summary", "§2Usable on you or on someone");
+        REGISTRATE.addRawLang("tooltip.leadage.ceruse.used",
+                "§aMakes your skin white§2, §ahides your nametag§2,\nand §areduces the distance where mobs\nfollow you to %1$s §ablocks.\n§2For §a%2$s§as");
+
+        /* Saturnism wake-up messages */
+        REGISTRATE.addRawLang("message.leadage.saturnism.none", "§aSaturnism: §20");
+        REGISTRATE.addRawLang("message.leadage.saturnism.low", "§aSaturnism: §e%1$s");
+        REGISTRATE.addRawLang("message.leadage.saturnism.mid", "§aSaturnism: §6%1$s");
+        REGISTRATE.addRawLang("message.leadage.saturnism.high", "§aSaturnism: §c%1$s");
     }
 
     public static ResourceLocation asResource(String path) {

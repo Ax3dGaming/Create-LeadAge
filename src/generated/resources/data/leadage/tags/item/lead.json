@@ -16,6 +16,12 @@
     "leadage:crushed_galena",
     "leadage:lead_ingot",
     "leadage:lead_nugget",
-    "leadage:lead_sheet"
+    "leadage:lead_sheet",
+    "leadage:lead_salt",
+    "leadage:lead_pickaxe",
+    "leadage:lead_axe",
+    "leadage:lead_hoe",
+    "leadage:lead_shovel",
+    "leadage:lead_sword"
   ]
 }

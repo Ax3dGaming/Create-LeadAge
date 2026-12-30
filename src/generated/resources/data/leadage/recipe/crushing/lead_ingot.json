@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "leadage:lead_ingot"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "leadage:lead_salt"
+    },
+    {
+      "chance": 0.1,
+      "id": "leadage:ceruse"
+    }
+  ]
+}
