@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "leadage:lead_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "leadage:lead_sheet"
+    }
+  ]
+}

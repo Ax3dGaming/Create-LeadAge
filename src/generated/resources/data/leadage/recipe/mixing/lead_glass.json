@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "leadage:raw_galena"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "results": [
+    {
+      "count": 3,
+      "id": "leadage:lead_glass"
+    }
+  ]
+}

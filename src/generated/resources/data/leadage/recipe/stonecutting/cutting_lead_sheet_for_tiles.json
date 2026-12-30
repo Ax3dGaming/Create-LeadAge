@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "leadage:lead_sheet"
+  },
+  "result": {
+    "count": 2,
+    "id": "leadage:lead_tiles"
+  }
+}

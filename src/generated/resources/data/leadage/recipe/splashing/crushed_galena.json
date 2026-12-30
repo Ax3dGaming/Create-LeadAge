@@ -1,0 +1,22 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "leadage:crushed_galena"
+    }
+  ],
+  "results": [
+    {
+      "count": 9,
+      "id": "leadage:lead_nugget"
+    },
+    {
+      "count": 2,
+      "id": "create:zinc_nugget"
+    },
+    {
+      "chance": 0.5,
+      "id": "create:zinc_nugget"
+    }
+  ]
+}

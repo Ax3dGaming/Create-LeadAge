@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "leadage:raw_galena"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "leadage:crushed_galena"
+    }
+  ]
+}

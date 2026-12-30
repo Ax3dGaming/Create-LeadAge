@@ -1,0 +1,19 @@
+{
+  "block.leadage.lead_bars": "Lead Bars",
+  "block.leadage.lead_block": "Block Of Lead",
+  "block.leadage.lead_brick_slab": "Lead Brick Slab",
+  "block.leadage.lead_brick_stairs": "Lead Brick Stairs",
+  "block.leadage.lead_bricks": "Lead Bricks",
+  "block.leadage.lead_glance": "Lead Glance",
+  "block.leadage.lead_glass": "Lead Glass",
+  "block.leadage.lead_plates": "Lead Plates",
+  "block.leadage.lead_tiles": "Lead Tiles",
+  "block.leadage.polished_lead_glass": "Polished Lead Glass",
+  "block.leadage.tiled_lead_glass": "Tiled Lead Glass",
+  "item.leadage.crushed_galena": "Crushed Galena",
+  "item.leadage.lead_ingot": "Lead Ingot",
+  "item.leadage.lead_nugget": "Lead Nugget",
+  "item.leadage.lead_sheet": "Lead Sheet",
+  "item.leadage.raw_galena": "Raw Galena",
+  "itemGroup.leadage": "Create: Lead Age"
+}

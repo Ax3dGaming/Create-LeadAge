@@ -1,0 +1,13 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "leadage:lead_glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "leadage:polished_lead_glass"
+    }
+  ]
+}

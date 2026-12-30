@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "leadage:lead_glass"
+  },
+  "result": {
+    "count": 1,
+    "id": "leadage:tiled_lead_glass"
+  }
+}
