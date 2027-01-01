@@ -14,6 +14,10 @@ public class ModTags {
         public static final TagKey<Item> LEAD_POISONED = modTag("lead_poisoned");
         public static final TagKey<Item> LEAD_TOOLS = modTag("lead_tools");
 
+        public static final TagKey<Item> DIFFUSION_CLOCK = modTag("diffusion/clock");
+        public static final TagKey<Item> DIFFUSION_COMPASS = modTag("diffusion/compass");
+        public static final TagKey<Item> DIFFUSION_WEATHER = modTag("diffusion/weather");
+
         public static final TagKey<Item> ORES_LEAD = commonTag("ores/lead");
         public static final TagKey<Item> RAW_MATERIALS_LEAD = commonTag("raw_materials/lead");
         public static final TagKey<Item> INGOTS_LEAD = commonTag("ingots/lead");

@@ -1,0 +1,9 @@
+{
+  "parent": "leadage:custom/radio",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "1": "leadage:block/radio",
+    "all": "leadage:block/radio",
+    "particle": "leadage:block/radio"
+  }
+}

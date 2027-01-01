@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "leadage:block/radio_analyzer_top",
+    "east": "leadage:block/radio_analyzer_side",
+    "north": "leadage:block/radio_analyzer_front",
+    "particle": "leadage:block/radio_analyzer_side",
+    "south": "leadage:block/radio_analyzer_side",
+    "up": "leadage:block/radio_analyzer_top",
+    "west": "leadage:block/radio_analyzer_side"
+  }
+}

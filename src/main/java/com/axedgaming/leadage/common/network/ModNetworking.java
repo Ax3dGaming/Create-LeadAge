@@ -20,6 +20,24 @@ public final class ModNetworking {
                 SaturnismSyncPacket.STREAM_CODEC,
                 (packet, context) -> ClientPayloadHandlers.handleSaturnismSync(packet, context)
         );
+
+        registrar.playToServer(
+                SetRadioFrequencyPacket.TYPE,
+                SetRadioFrequencyPacket.STREAM_CODEC,
+                SetRadioFrequencyPacket::handle
+        );
+
+        registrar.playToServer(
+                SetDiffusionStationPacket.TYPE,
+                SetDiffusionStationPacket.STREAM_CODEC,
+                SetDiffusionStationPacket::handle
+        );
+
+        registrar.playToServer(
+                SetTicketMessagePacket.TYPE,
+                SetTicketMessagePacket.STREAM_CODEC,
+                SetTicketMessagePacket::handle
+        );
     }
 
     private ModNetworking() {}

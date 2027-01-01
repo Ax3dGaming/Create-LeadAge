@@ -52,6 +52,13 @@ public class ModCreativeTab {
                         output.accept(ModBlocks.LEAD_BARS);
                         output.accept(ModBlocks.LEAD_LADDER);
                         output.accept(ModBlocks.LEAD_CASING);
+
+                        /* Radio */
+                        output.accept(ModBlocks.RADIO);
+                        output.accept(ModItems.PORTABLE_RADIO);
+                        output.accept(ModBlocks.RADIO_ANALYSER);
+                        output.accept(ModBlocks.DIFFUSION_STATION);
+                        output.accept(ModItems.TICKET);
                     })
                     .build());
 

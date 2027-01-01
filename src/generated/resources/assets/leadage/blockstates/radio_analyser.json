@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,powered=false": {
+      "model": "leadage:block/radio_analyser",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "leadage:block/radio_analyser",
+      "y": 90
+    },
+    "facing=north,powered=false": {
+      "model": "leadage:block/radio_analyser"
+    },
+    "facing=north,powered=true": {
+      "model": "leadage:block/radio_analyser"
+    },
+    "facing=south,powered=false": {
+      "model": "leadage:block/radio_analyser",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "leadage:block/radio_analyser",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "leadage:block/radio_analyser",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "leadage:block/radio_analyser",
+      "y": 270
+    }
+  }
+}

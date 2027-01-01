@@ -160,5 +160,54 @@ public class ModFrenchLangProvider extends LanguageProvider {
         /* Radio */
         add("leadage.configuration.radioRange", "Portée de diffusion radio");
         add("leadage.configuration.radioRange.tooltip", "Portée (en blocs) dans laquelle une radio posée diffuse les messages.");
+
+        /* Radio Blocks, Items & UI */
+        add("block.leadage.radio", "Radio");
+        add("block.leadage.radio_analyser", "Analyseur radio");
+        add("block.leadage.diffusion_station", "Station de diffusion");
+        add("item.leadage.portable_radio", "Radio portable");
+        add("item.leadage.ticket", "Ticket");
+
+        add("ui.leadage.validate", "Valider");
+        add("ui.leadage.reset", "Réinitialiser");
+        add("ui.leadage.ticket.edit", "Modifier le message");
+        add("ui.leadage.ticket.input", "Message");
+        add("ticket.no_message", "Aucun message");
+        add("ticket.message", "Message : %s");
+        add("ui.leadage.radio.frequency", "Fréquence radio");
+        add("ui.leadage.radio.tuning", "Réglage radio");
+        add("utils.leadage.analyser.set", "Analyseur réglé sur %s MHz");
+        add("utils.leadage.portable_radio.set", "Radio portable réglée sur %s");
+        add("utils.leadage.radio.set", "Radio réglée sur %s");
+        add("utils.leadage.frequency", "Fréquence : %s");
+        add("utils.leadage.only_receive", "Reçoit uniquement les messages.");
+        add("utils.leadage.send", "Commence un message par ! pour l'envoyer.");
+        add("chat.leadage.radio.empty", "§7[Radio] Message vide.");
+        add("chat.leadage.radio.not_found", "§7[Radio] Aucune radio émettrice trouvée.");
+        add("ui.leadage.analyser.all_formatting", "Ignorer la casse");
+        add("ui.leadage.analyser.all_content", "Contient le texte");
+        add("ui.leadage.diffusion.wait", "Att.");
+        add("ui.leadage.diffusion.msg", "Msg");
+        add("ui.leadage.diffusion.powered", "Alimenté");
+        add("ui.leadage.diffusion.pulse", "Impulsion");
+        add("ui.leadage.diffusion.powered_desc", "Attendre un signal Redstone actif");
+        add("ui.leadage.diffusion.pulse_desc", "Attendre une nouvelle impulsion Redstone");
+        add("ui.leadage.diffusion.sec", "sec");
+        add("ui.leadage.diffusion.min", "min");
+        add("ui.leadage.diffusion.add", "+ Ajouter");
+        add("ui.leadage.diffusion.add_hint", "Ajouter une étape (max 4)");
+        add("ui.leadage.diffusion.cycle_hint", "Clic/Molette : changer le type | Clic droit : supprimer");
+        add("ui.leadage.diffusion.last_locked", "Délai final obligatoire (min 1s)");
+        add("ui.leadage.diffusion.duration_hint", "Molette ou clic (1-60, Shift : +5)");
+        add("ui.leadage.diffusion.unit_hint", "Clic ou molette pour basculer sec / min");
+        add("ui.leadage.diffusion.empty", "Aucune action. Cliquez sur + Ajouter.");
+        add("ui.leadage.diffusion.items", "Objets");
+        add("ui.leadage.diffusion.rotating", "En rotation");
+        add("ui.leadage.diffusion.no_rotation", "Aucune rotation");
+        add("ui.leadage.diffusion.valid_items", "Objets à variables valides :");
+        add("ui.leadage.diffusion.available_options", "Options disponibles :");
+        add("diffusion.leadage.provider.clock", "Horloge");
+        add("diffusion.leadage.provider.compass", "Boussole");
+        add("diffusion.leadage.provider.weather", "Capteur météo");
     }
 }

@@ -3,6 +3,8 @@ package com.axedgaming.leadage.common;
 import com.axedgaming.leadage.common.items.CeruseItem;
 import com.axedgaming.leadage.common.items.DivingWeightItem;
 import com.axedgaming.leadage.common.items.SaltItem;
+import com.axedgaming.leadage.common.items.TicketItem;
+import com.axedgaming.leadage.common.items.radio.PortableRadioItem;
 import com.axedgaming.leadage.common.materials.LeadTier;
 import com.simibubi.create.AllTags;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -139,6 +141,18 @@ public class ModItems {
             ))
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.mcLoc("item/template_spawn_egg")))
             .lang("Lead Soldier Spawn Egg")
+            .register();
+
+    /* Radio Items */
+    public static final ItemEntry<PortableRadioItem> PORTABLE_RADIO = REGISTRATE
+            .item("portable_radio", PortableRadioItem::new)
+            .properties(p -> p.stacksTo(1))
+            .lang("Portable Radio")
+            .register();
+
+    public static final ItemEntry<TicketItem> TICKET = REGISTRATE
+            .item("ticket", TicketItem::new)
+            .lang("Ticket")
             .register();
 
     public static void register() {}

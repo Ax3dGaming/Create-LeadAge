@@ -4,7 +4,11 @@ import com.axedgaming.leadage.common.blocks.LaEncasedCogwheelBlock;
 import com.axedgaming.leadage.common.blocks.LaEncasedPipeBlock;
 import com.axedgaming.leadage.common.blocks.LaEncasedShaftBlock;
 import com.axedgaming.leadage.common.blocks.LeadSoldierHeadBlock;
+import com.axedgaming.leadage.common.blocks.radio.DiffusionStationBlock;
+import com.axedgaming.leadage.common.blocks.radio.RadioAnalyserBlock;
+import com.axedgaming.leadage.common.blocks.radio.RadioBlock;
 import com.axedgaming.leadage.common.items.LeadSoldierHeadItem;
+import com.axedgaming.leadage.common.items.radio.RadioItem;
 import com.axedgaming.leadage.common.utils.EncasedPipes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.Create;
@@ -315,6 +319,76 @@ public class ModBlocks {
                             : EncasedCogwheelBlock.BOTTOM_SHAFT)
             )))
             .lang("Lead Encased Large Cogwheel")
+            .register();
+
+    /* Radio Blocks */
+    public static final BlockEntry<RadioBlock> RADIO = REGISTRATE
+            .block("radio", RadioBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.noOcclusion().requiresCorrectToolForDrops())
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate((ctx, prov) -> prov.horizontalBlock(
+                    ctx.get(),
+                    prov.models()
+                            .getBuilder(ctx.getName())
+                            .parent(new ModelFile.UncheckedModelFile(prov.modLoc("custom/radio")))
+                            .renderType("cutout")
+                            .texture("1", prov.modLoc("block/radio"))
+                            .texture("all", prov.modLoc("block/radio"))
+                            .texture("particle", prov.modLoc("block/radio"))
+            ))
+            .lang("Radio")
+            .item(RadioItem::new)
+            .properties(p -> p.stacksTo(1))
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/radio")))
+            .build()
+            .register();
+
+    public static final BlockEntry<RadioAnalyserBlock> RADIO_ANALYSER = REGISTRATE
+            .block("radio_analyser", RadioAnalyserBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.requiresCorrectToolForDrops())
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate((ctx, prov) -> {
+                ModelFile model = prov.models()
+                        .cube(
+                                ctx.getName(),
+                                prov.modLoc("block/radio_analyzer_top"),
+                                prov.modLoc("block/radio_analyzer_top"),
+                                prov.modLoc("block/radio_analyzer_front"),
+                                prov.modLoc("block/radio_analyzer_side"),
+                                prov.modLoc("block/radio_analyzer_side"),
+                                prov.modLoc("block/radio_analyzer_side")
+                        )
+                        .texture("particle", prov.modLoc("block/radio_analyzer_side"));
+                prov.horizontalBlock(ctx.get(), state -> model);
+            })
+            .lang("Radio Analyser")
+            .item()
+            .properties(p -> p.stacksTo(1))
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/radio_analyser")))
+            .build()
+            .register();
+
+    public static final BlockEntry<DiffusionStationBlock> DIFFUSION_STATION = REGISTRATE
+            .block("diffusion_station", DiffusionStationBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.requiresCorrectToolForDrops())
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate((ctx, prov) -> prov.horizontalBlock(
+                    ctx.get(),
+                    prov.models().orientable(
+                            ctx.getName(),
+                            prov.modLoc("block/radio_analyzer_side"),
+                            prov.modLoc("block/radio_analyzer_front"),
+                            prov.modLoc("block/radio_analyzer_top")
+                    )
+            ))
+            .lang("Diffusion Station")
+            .item()
+            .properties(p -> p.stacksTo(1))
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/diffusion_station")))
+            .build()
             .register();
 
     public static void register() {}
